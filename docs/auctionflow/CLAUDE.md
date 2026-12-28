@@ -63,6 +63,7 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 - 板スナップショットは {t,last,bb,ba,step,k:Int32Array,q:Float32Array}。q は買い指値が正、売り指値が負。1秒間隔の `history` は最大3,600枚、0.25秒間隔の `fast` は約2分。
 - リプレイ中は `plotRows()` が以降の足を隠す。チャートの部品は `state.rows` ではなく `plotRows()` を使う。
 - 目盛（通常・対数・％）は `chartInfo.y(v)` / `chartInfo.P(y)` で変換する。
+- 接続は開始から8秒応答がなければ、受信が20秒途絶えれば切って自動再接続する。
 - `confirm` / `alert` は使わない。`askConfirm()` と `notice()` を使う。
 
 ## 保存キー（壊さない）
@@ -72,6 +73,7 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 ## 検証の状況
 - 自動テスト: 既存機能64項目＋v12の33項目＋v13の52項目（5銘柄の受信、ワークスペース、水準、カレンダー・取引の取り込み、差分集計、欠損、再接続、間引き、時間足、板のまとめ幅、描画、軸、CSV、ジャーナル、バックアップ、ピンチ操作ほか）を Chrome で確認。Coinbase は同じ形式の模擬サーバーを使用。SMA・BB・EMA・MACD・RSI・ATR・一目・ストキャスは別実装（Python）と一致。
 - ブリッジ: databento 0.94.0 の実際のレコード型で変換を確認。ブラウザとの受信・再接続は模擬ブリッジで確認。
+- 公開サイトで実際の Coinbase への接続・約定・板・価格の帯を確認（2026-12-28、短時間）。
 - 未検証: 実際の Coinbase 接続での長時間運用、契約済み Databento での実データ、スマホ実機、Safari / Firefox。
 
 ## 残タスク

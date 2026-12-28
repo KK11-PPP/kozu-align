@@ -24,7 +24,7 @@ function updateFeedUI() {
   put('feedTitle', active ? ({ live: 'リアルタイム', connecting: '接続中', waiting: '未接続', stale: LIVE.retryTimer ? '再接続中' : '接続途絶', error: '接続エラー', idle: '未接続' }[LIVE.status] || '接続待ち') : imp ? 'CSVデータ' : 'デモ');
   put('feedDetail', active ? provider + ' · ' + LIVE.note : imp ? 'CSVの約定履歴を分析' : '架空のデモデータ · 実取引には使用しないでください'); $('feedDetail').title = $('feedDetail').textContent;
   const miss = missingTrades(); put('feedQuality', active && live && isCoin(state.symbol) && Number.isFinite(miss) ? '欠損 ' + fmt(miss) + (Number.isFinite(LIVE.latency) ? ' · 遅延 ' + fmt(Math.max(0, LIVE.latency)) + 'ms' : '') : '');
-  const tag = $('sourceTag'), text = active ? (live ? '受信中' : '未接続') : imp ? 'CSV取込' : 'デモ'; if (tag.dataset.text !== text) { tag.dataset.text = text; tag.replaceChildren(document.createElement('i'), document.createTextNode(' ' + text)) } tag.style.color = active && live ? 'var(--green)' : active && bad ? 'var(--red)' : 'var(--gold)';
+  const tag = $('sourceTag'), text = active ? (live ? '受信中' : LIVE.status === 'connecting' ? '接続中' : LIVE.retryTimer ? '再接続中' : '未接続') : imp ? 'CSV取込' : 'デモ'; if (tag.dataset.text !== text) { tag.dataset.text = text; tag.replaceChildren(document.createElement('i'), document.createTextNode(' ' + text)) } tag.style.color = active && live ? 'var(--green)' : active && bad ? 'var(--red)' : 'var(--gold)';
   $('feedMode').value = active ? 'live' : 'demo'; document.querySelector('.replay').classList.toggle('live', active);
   put('heatDescription', active ? '実際の板情報を接続時点から記録（現在値周辺）' : imp ? '板情報なし' : '指値流動性の時間・価格分布（デモ板データ）');
   if (active) put('dataNotice', '読み取り専用 · ' + provider + ' · ' + (live ? '受信期間だけを集計（全取引セッションではありません）' : '未接続の価格・板情報は表示しません'));
@@ -35,7 +35,7 @@ function closeLive() { LIVE.gen++; clearTimeout(LIVE.retryTimer); LIVE.retryTime
 function resetLiveData() { Object.assign(LIVE, { bids: new Map(), asks: new Map(), history: [], fast: [], readyBook: false, candles: [], candleGran: 0, candleStore: new Map(), candleEnd: new Set(), candleLoading: false, tpoCandles: [], trades: [], ids: new Set(), idMin: Infinity, idMax: -Infinity, unsorted: false, rebuild: true, cvdBase: 0, limited: false, received: 0, lastEvent: 0, day: null, latency: NaN, retry: 0, resume: false, fatal: false, gaps: 0 }); AGG = null; Object.assign(state, { trades: [], rows: [], stats: null, book: [], px: new Map(), offset: 0, hover: null, bookCentered: false }); chartInfo = null }
 function startLive(sym) {
   closeLive(); stop(); state.liveActive = true; state.imported = false; state.symbol = sym; $('symbol').value = sym; $('csvOption').hidden = true; state.cursor = 100; resetLiveData(); if (isCoin(sym)) store.set('auctionflow.lastCoin.v1', sym); updateFeedUI(); renderEmpty(); window.AF_FEED?.();
-  if (!window.AF_CONFIG.network) { setLiveStatus('waiting', 'このプレビューは外部接続できません。ZIP版で接続してください'); return }
+  if (!window.AF_CONFIG.network) { setLiveStatus('waiting', 'このプレビューは外部接続できません。公開サイトで接続してください'); return }
   if (isCoin(sym)) { setLiveStatus('connecting', 'Coinbase公開WebSocketへ接続しています'); connectCoinbase(LIVE.gen) }
   else if (LIVE.url && LIVE.token) { setLiveStatus('connecting', 'Databentoブリッジへ接続しています'); connectBridge(LIVE.gen) }
   else setLiveStatus('waiting', '先物のデータ契約とブリッジ接続が必要です');
@@ -88,7 +88,7 @@ function recordSnapshot() {
 
 /* ---------- Coinbase ---------- */
 function connectCoinbase(gen) {
-  let ws; try { ws = new WebSocket('wss://ws-feed.exchange.coinbase.com') } catch { LIVE.fatal = true; lostConnection(gen, 'WebSocketを開けませんでした'); return } LIVE.socket = ws; const mine = () => gen === LIVE.gen && LIVE.socket === ws;
+  let ws; try { ws = new WebSocket('wss://ws-feed.exchange.coinbase.com') } catch { LIVE.fatal = true; lostConnection(gen, 'WebSocketを開けませんでした'); return } LIVE.socket = ws; LIVE.openAt = Date.now(); const mine = () => gen === LIVE.gen && LIVE.socket === ws;
   ws.onopen = () => { if (!mine()) return; ws.send(JSON.stringify({ type: 'subscribe', product_ids: [currentContract()], channels: ['matches', 'level2_batch', 'heartbeat', 'ticker'] })); LIVE.lastMessage = Date.now(); setLiveStatus('connecting', '約定・板スナップショットを待機中'); const stopId = LIVE.resume ? LIVE.idMax : -1; if (LIVE.resume) { LIVE.candleStore.clear(); LIVE.candleEnd.clear() } loadCoinbaseCandles(gen); backfillTrades(gen, LIVE.resume ? 20 : 8, stopId); loadTpoCandles(gen) };
   ws.onmessage = ev => {
     if (!mine()) return; let m; try { m = JSON.parse(ev.data) } catch { return } LIVE.lastMessage = Date.now();
@@ -114,7 +114,7 @@ setInterval(() => { if (state.liveActive && isCoin(state.symbol) && LIVE.status 
 
 /* ---------- futures bridge ---------- */
 function connectBridge(gen) {
-  let ws; try { ws = new WebSocket(LIVE.url) } catch { LIVE.fatal = true; lostConnection(gen, 'ブリッジURLが無効です'); return } LIVE.socket = ws; const mine = () => gen === LIVE.gen && LIVE.socket === ws; let first = LIVE.resume;
+  let ws; try { ws = new WebSocket(LIVE.url) } catch { LIVE.fatal = true; lostConnection(gen, 'ブリッジURLが無効です'); return } LIVE.socket = ws; LIVE.openAt = Date.now(); const mine = () => gen === LIVE.gen && LIVE.socket === ws; let first = LIVE.resume;
   ws.onopen = () => { if (!mine()) return; ws.send(JSON.stringify({ type: 'subscribe', symbol: LIVE.contracts[state.symbol], token: LIVE.token })); LIVE.lastMessage = Date.now() };
   ws.onmessage = ev => {
     if (!mine()) return; let m; try { m = JSON.parse(ev.data) } catch { return } LIVE.lastMessage = Date.now();
@@ -171,6 +171,6 @@ $('demoBtn').onclick = () => { $('importDialog').close(); startDemo() };
 /* Prices, tape and DOM refresh up to 5× a second; the heavier analysis screens once a second. */
 let slow = 0; setInterval(() => {
   if (!state.liveActive) return; slow = (slow + 1) % 5;
-  if (!slow) { const now = Date.now(); if (LIVE.socket?.readyState === 1 && LIVE.lastMessage && now - LIVE.lastMessage > 20000) { const ws = LIVE.socket, gen = LIVE.gen; LIVE.socket = null; try { ws.close() } catch { } lostConnection(gen, '20秒間データを受信していません') } else if (LIVE.status === 'live' && state.view === 'terminal' && state.stats && !document.hidden) drawAll() }
+  if (!slow) { const now = Date.now(); if (LIVE.socket?.readyState === 0 && now - LIVE.openAt > 8000) { const ws = LIVE.socket, gen = LIVE.gen; LIVE.socket = null; try { ws.close() } catch { } lostConnection(gen, '接続の応答がありません') } else if (LIVE.socket?.readyState === 1 && LIVE.lastMessage && now - LIVE.lastMessage > 20000) { const ws = LIVE.socket, gen = LIVE.gen; LIVE.socket = null; try { ws.close() } catch { } lostConnection(gen, '20秒間データを受信していません') } else if (LIVE.status === 'live' && state.view === 'terminal' && state.stats && !document.hidden) drawAll() }
   if (document.hidden || !LIVE.trades.length) return; if (state.view === 'terminal' || (state.view === 'liquidity' && +$('heatWindow').value <= 60) || !slow) liveRecompute();
 }, 200);
