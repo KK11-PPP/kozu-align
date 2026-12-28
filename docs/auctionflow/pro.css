@@ -1,0 +1,112 @@
+/* v11 refinements. Loaded last: neutral chrome, denser header, clearer order book, touch targets. */
+:root { --sidebar-width: 348px; --soft: #ababab; --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace }
+input, textarea { font: inherit }
+.brand strong { letter-spacing: .6px }
+.empty-cell { text-align: center !important; padding: 26px 10px !important; color: #9c9c9c !important; white-space: normal }
+
+/* Header: price and session figures in one line; the feed status keeps to the right. */
+.selectwrap select { min-width: 104px; max-width: none; padding-right: 24px }
+.marketbar .quote { min-width: 0 }
+.marketbar .quote strong { font-size: 26px; font-weight: 600 }
+.quote #change { font-size: 12px; font-weight: 600 }
+#feedQuality { color: #9c9c9c; font: 11px var(--mono); white-space: nowrap; margin-left: auto; padding-right: 8px }
+.feed-indicator.connected { box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 17%, transparent) }
+@media (min-width: 1280px) {
+  .instrument-band .marketbar { gap: 0 }
+  .instrument-band .marketbar > .metric { display: block; padding: 0 16px; border: 0; border-left: 1px solid #2a2a2a; background: none; border-radius: 0 }
+  .marketbar > #metricsToggle { display: none }
+  .marketbar .metric > span:first-child { font-size: 11px; color: #929292; margin-bottom: 3px }
+  .marketbar .metric strong, .marketbar .metric #vaRange { font: 600 14px var(--mono); white-space: nowrap }
+  .marketbar .lastmetric { min-width: 150px }
+  .marketbar .lastmetric .split { margin: 4px 0 }
+}
+.split { background: var(--red) } .split i { background: var(--green) }
+
+/* Chart */
+.chart-toolbar #ohlc { font: 11.5px var(--mono); color: #929292; display: flex; gap: 12px; overflow: hidden }
+.chart-toolbar #ohlc b { color: #e6e6e6; font-weight: 500 }
+.toggle { cursor: pointer; color: #c0c0c0 } .toggle:hover { color: #fff }
+#fpStyle { font-size: 12px; padding: 5px 6px }
+.canvaswrap canvas { touch-action: none } .journal-chart-wrap canvas, #analysis canvas, #flow canvas, #markets canvas, .side canvas { touch-action: auto }
+#subCross { display: none; position: absolute; width: 0; border-left: 1px dashed #bcbcbc66; pointer-events: none; z-index: 3 }
+.chartpanel { position: relative }
+.tooltip { font-family: var(--mono); font-size: 11px }
+.sub-head { padding: 4px 10px; min-height: 24px } .sub-head > span { font-family: var(--mono) }
+.canvaswrap.delta, .canvaswrap.cvd { height: clamp(66px, 11vh, 104px) }
+.chartpanel:not(.chart-only) #chartOnly { background: #e4e4e4 !important; color: #111 !important; border-color: #d9d9d9 }
+
+/* Order book */
+.dom-tools, .tape-tools, .flow-tools { display: flex; align-items: center; gap: 6px }
+.dom-tools select { padding: 3px 5px; font-size: 11px }
+.tape-tools input[type=number] { width: 82px; padding: 4px 6px; font-size: 11px; background: #141414; color: #eee; border: 1px solid #353535; border-radius: 4px }
+.side .panel-head { flex-wrap: nowrap } .side .panel-head p { margin: 2px 0 0; white-space: nowrap }
+.book-skew { height: 3px; background: var(--red); flex: none } .book-skew i { display: block; height: 100%; background: var(--green); width: 50% }
+.side .dom table { table-layout: fixed } .side .dom th, .side .dom td { padding: 3px 6px; overflow: hidden }
+.side .dom th:nth-child(4) { width: 25% }
+.side .dom .traded i { position: absolute; inset: 1px 0 1px auto; background: #ffffff14 } .side .dom .traded span { position: relative }
+.dom .bidcell .depthbar { right: 0; background: color-mix(in srgb, var(--green) 26%, transparent) } .dom .askcell .depthbar { left: 0; background: color-mix(in srgb, var(--red) 26%, transparent) }
+.side .dom .bidcell { color: color-mix(in srgb, var(--green) 60%, white) } .side .dom .askcell { color: color-mix(in srgb, var(--red) 60%, white); text-align: left }
+.dom .wall .depthbar { opacity: 1 } .dom .bid-row.wall .depthbar { background: color-mix(in srgb, var(--green) 55%, transparent) } .dom .ask-row.wall .depthbar { background: color-mix(in srgb, var(--red) 55%, transparent) } .dom .wall .depthnum { color: #fff; font-weight: 700 }
+.side .dom .spread-row td { background: #dcdcdc; color: #111; font-weight: 700; text-align: left; padding: 4px 8px } .side .dom .spread-row td:last-child { text-align: right }
+.side .tape tr.big td { background: #ffffff12; font-weight: 700; color: #fff }
+.tape-scroll td { font-family: var(--mono) }
+
+/* Detected events and alerts */
+.side:not([data-side-view=events]) .events-panel { display: none } .side[data-side-view=events] .events-panel { display: flex; flex-direction: column; flex: 1 }
+.ev-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-bottom: 1px solid #2a2a2a } .ev-tools select { padding: 5px 7px }
+.ev-list { flex: 1; min-height: 90px; overflow: auto }
+.ev { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #222; padding: 8px 10px; color: #ddd } .ev:hover { background: #1f1f1f }
+.ev-kind { flex: none; width: 38px; text-align: center; font-size: 11px; font-weight: 600; padding: 4px 0; border-radius: 3px; color: #0d0d0d; background: var(--green) } .ev.sell .ev-kind { background: var(--red) }
+.ev-body { flex: 1; min-width: 0 } .ev-body b { font: 600 13px var(--mono) } .ev-body small { display: block; color: #a6a6a6; font-size: 11px; line-height: 1.4; margin-top: 1px } .ev time { font: 11px var(--mono); color: #8f8f8f }
+.ev-empty { padding: 26px 18px; text-align: center }
+.alert-form { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-top: 1px solid #2a2a2a } .alert-form label { font-size: 12px; margin: 0; white-space: nowrap } .alert-form input { flex: 1; min-width: 0; background: #101010; color: #eee; border: 1px solid #3a3a3a; border-radius: 4px; padding: 6px 8px }
+#alertList { max-height: 118px; overflow: auto } .alert-row { display: flex; align-items: center; gap: 9px; padding: 5px 10px; border-top: 1px solid #202020 } .alert-row b { font: 600 13px var(--mono); color: #f0d28a } .alert-row.hit b { color: #9a9a9a } .alert-row small { flex: 1; color: #9a9a9a; font-size: 11px }
+.ev-help { border-top: 1px solid #2a2a2a; padding: 7px 10px; font-size: 11px; color: #a0a0a0 } .ev-help summary { cursor: pointer } .ev-help p { font-size: 11px; line-height: 1.6 }
+
+/* Liquidity */
+.heatmeta i.mono { background: linear-gradient(90deg, #0b0b0b, #343434, #8a8a8a, #fff) } .heatmeta i.amber { background: linear-gradient(90deg, #0b0a08, #5a3510, #d38a23, #fff6dd) } .heatmeta i.color { background: linear-gradient(90deg, #080d1c, #1559c9, #17c9a0, #ffb01b, #fff3b8) }
+.heat-tools { gap: 6px 14px } .heat-tools select { padding: 4px 6px; font-size: 12px } .liqpanel .panel-head { gap: 10px } .liqpanel .panel-head > div:first-child { margin-right: auto } .liqpanel .panel-head > .seg { margin-left: 0 }
+.legend-note { white-space: normal }
+#liquidity .chart-legend .dot.buy, #liquidity .chart-legend .dot.sell { border-radius: 50% } #liquidity .dot.buy { background: var(--green) } #liquidity .dot.sell { background: var(--red) }
+
+/* Journal, calendar, dialogs */
+.journal-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)) } .journal-metrics > div { padding: 12px 14px } .journal-metrics strong { font-size: 19px } .journal-metrics > div:nth-child(-n+4) strong { font-size: 23px }
+.cal-pnl { margin-top: auto; font: 600 11px var(--mono); overflow-wrap: anywhere }
+dialog label select { width: auto } .custom-dialog h3 { font-size: 14px; margin: 16px 0 6px } .custom-dialog input[type=file] { width: 100%; font-size: 12px } .dialog-actions.start { justify-content: flex-start }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 9px 18px; margin: 6px 0; font-size: 13px } .keys dt { font: 600 12px var(--mono); color: #f0f0f0 } .keys dd { margin: 0; color: #bdbdbd }
+#confirmDialog { max-width: 380px } #confirmText { font-size: 15px; color: #eee }
+.preset-grid { grid-template-columns: repeat(5, 1fr) }
+#toasts { position: fixed; right: 14px; bottom: 30px; z-index: 3000; display: flex; flex-direction: column; gap: 6px; pointer-events: none } .toast { background: #1e1e1ef5; border: 1px solid #4a4a4a; border-left: 3px solid #cfcfcf; border-radius: 5px; padding: 10px 14px; font-size: 13px; max-width: 330px; box-shadow: 0 8px 26px #0009 } .toast.buy { border-left-color: var(--green) } .toast.sell { border-left-color: var(--red) } .toast.alert { border-left-color: #f0d28a }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #e8e8e8; outline-offset: 1px }
+.overview-metrics > div, .flow-totals > div { background: #111 !important; color: #a4a4a4 } .overview-metrics strong { font-family: var(--mono); font-size: 17px }
+.preview #backupSave, .preview #journalExport, .preview a[download] { display: none }
+
+@media (max-width: 1000px) {
+  .top { min-height: 0; padding-top: max(5px, env(safe-area-inset-top)) } .top-actions { padding: 0 } .top-actions .status { display: flex }
+  .nav { height: 40px; -webkit-overflow-scrolling: touch } .navbtn { font-size: 13px }
+  #feedQuality { display: none }
+  .selectwrap select { min-width: 104px; font-size: 15px } .marketbar .quote strong { font-size: 21px } .quote #change { font-size: 11px; margin-left: 5px }
+  .instrument-band .feedstrip { height: 28px } .feed-mode select { max-width: none }
+  .controls #timeframes button[data-tf="3"], .controls #timeframes button[data-tf="30"] { display: none } .controls #timeframes button { flex: 1; min-height: 32px } .controls #timeframeSelect { min-height: 32px }
+  .chartpanel .controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1 1 100% } .chartpanel .panel-head > .controls { display: flex; flex-wrap: wrap; row-gap: 4px } .controls #timeframes { order: -2; flex: 1 1 100% }
+  .controls .button, .controls #chartModes button { min-height: 32px; font-size: 11.5px }
+  .chart-toolbar > div { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 11px; width: 100% } .chart-toolbar .toggle { font-size: 11.5px; min-height: 30px; flex: none } .chart-toolbar #ohlc { gap: 9px; font-size: 10.5px } .zoom-controls { flex: none } .zoom-controls .textbtn { min-width: 28px; min-height: 28px; font-size: 12px }
+  .drawing-toolbar #drawingTools button { min-height: 36px }
+  .layout.mobile-side-open .side { width: min(96vw, 400px); inset: 0 0 0 auto; border-radius: 0; padding-bottom: env(safe-area-inset-bottom) } .side-tabs button { min-height: 34px }
+  .heat-tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none } .heat-tools > * { flex: none } .heat-tools #heatSpread { margin-left: 0 }
+  .journal-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) } .journal-metrics strong, .journal-metrics > div:nth-child(-n+4) strong { font-size: 17px }
+  #toasts { left: 10px; right: 10px; bottom: 20px } .toast { max-width: none }
+}
+@media (max-width: 600px) {
+  .top-actions .status { font-size: 11px } .brand strong { font-size: 13px } .chart-legend span:last-child { display: none }
+  .overview-main { min-height: 480px } .flow-tools select { padding: 6px } .overview-metrics strong { font-size: 13px } .preset-grid { grid-template-columns: repeat(3, 1fr) }
+  .chartpanel .controls { gap: 3px } .chartpanel .controls .button, .chartpanel .controls #chartModes button { padding: 5px 4px; font-size: 10.5px } .chartpanel .controls #chartModes { order: -1 } body:not(.full-analysis) #focusBtn { font-size: 0; min-width: 32px } body:not(.full-analysis) #focusBtn::before { content: '⛶'; font-size: 15px } .chartpanel .controls #fpStyle { order: 1; padding: 6px 4px; font-size: 11px }
+  .liqpanel .heat-size, .liqpanel .panel-head #heatReset { display: none }
+  .journal-chart-title { flex-wrap: wrap } #journalExport { margin-left: auto }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+
+/* Single-column states must also win while the replay bar is visible. */
+body.liquidity-view #terminal .layout, #terminal .layout.focus-layout, #terminal .layout.side-collapsed { grid-template-columns: minmax(0, 1fr) }
+.mobile-panel-head { order: -3 }
+@media (min-width: 1001px) { .chart-stage { container-type: size } @container (max-height: 440px) { .drawing-toolbar .tool-label, .draw-options summary span { display: none } .drawing-toolbar #drawingTools button { min-height: 27px } .drawing-toolbar { gap: 3px } .draw-options summary { padding: 0 } } @container (max-height: 270px) { .drawing-toolbar #drawingTools button { min-height: 21px; padding: 0 } .tool-glyph { font-size: 16px; line-height: 17px } } }
