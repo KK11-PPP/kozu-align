@@ -90,9 +90,9 @@ q('backupFile').onchange = async () => { const f = q('backupFile').files[0]; if 
 q('backupRestore').onclick = async () => { try { const raw = JSON.parse(q('backupText').value), src = raw.items && typeof raw.items === 'object' ? raw.items : raw, items = Object.entries(src).filter(([k]) => k.startsWith(PREFIX)); if (!items.length) throw Error(); if (!await askConfirm(items.length + ' 項目を復元します。同じ項目の現在の内容は置き換わります。', '復元する')) return; for (const [k, v] of items) localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); location.reload() } catch (e) { put('backupError', e.name === 'QuotaExceededError' ? 'ブラウザの保存容量が不足しています' : 'AuctionFlowのバックアップとして読み取れません') } };
 
 /* ---------- shortcuts ---------- */
-const views = ['markets', 'terminal', 'liquidity', 'flow', 'analysis', 'calendar', 'journal'], click = id => q(id).click(), check = id => { q(id).checked = !q(id).checked; q(id).onchange() };
+const views = ['markets', 'terminal', 'liquidity', 'flow', 'analysis', 'calendar', 'journal', 'research'], click = id => q(id).click(), check = id => { q(id).checked = !q(id).checked; q(id).onchange() };
 /* TradingView-style keys live in tv.js. Here: Alt+number switches screens, "?" opens this list. */
-document.addEventListener('keydown', e => { if (e.target.matches('input,select,textarea') || document.querySelector('dialog[open]')) return; if (e.altKey && /^Digit[1-7]$/.test(e.code)) { e.preventDefault(); setView(views[+e.code.slice(5) - 1]); return } if (e.key === '?') { e.preventDefault(); q('helpDialog').showModal() } });
+document.addEventListener('keydown', e => { if (e.target.matches('input,select,textarea') || document.querySelector('dialog[open]')) return; if (e.altKey && /^Digit[1-8]$/.test(e.code)) { e.preventDefault(); setView(views[+e.code.slice(5) - 1]); return } if (e.key === '?') { e.preventDefault(); q('helpDialog').showModal() } });
 window.AF_CLICK = click; window.AF_CHECK = check;
 q('helpBtn').onclick = () => { q('settings').close(); q('helpDialog').showModal() };
 
