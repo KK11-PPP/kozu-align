@@ -1,4 +1,4 @@
-# AuctionFlow v14
+# AuctionFlow v15
 
 自分用のトレード分析ターミナルです。発注機能はありません。
 

@@ -178,9 +178,9 @@ function stackedZones(rows, min = 3) { const out = []; for (const key of ['bi', 
 /* ---------- main chart ---------- */
 const palette = () => state.chartColors || { bg: '#090909', grid: '#242424', text: '#bcbcbc', up: '#f1f1f1', down: '#727272', upWick: '#e0e0e0', downWick: '#a0a0a0', priceLine: '#dddddd' };
 let drawChart = function () {
-  const o = canvas('chart'); if (!o) return; const { c, w, h } = o, s = state.stats, pal = palette(), g = geometry(w, h), { all, d, dx, plotR, profW, X: x } = g; if (!all.length) { chartInfo = null; c.fillStyle = pal.text; c.textAlign = 'center'; c.fillText('この時間足の約定データを待っています', w / 2, h / 2); return }
-  let min = Infinity, max = -Infinity; for (const b of all) { if (b.l < min) min = b.l; if (b.h > max) max = b.h } const margin = Math.max(tickSize() * 2, (max - min) * .08); min -= margin; max += margin; const extra = window.AF_TV?.extraRange?.(all, g); if (extra) { min = Math.min(min, extra[0]); max = Math.max(max, extra[1]) } const autoMin = min, autoMax = max;
-  if (state.priceBounds && state.priceBounds.max > state.priceBounds.min) ({ min, max } = state.priceBounds);
+  const o = canvas('chart'); if (!o) return; const M = window.AF_MOTION; M?.begin(); const { c, w, h } = o, s = state.stats, pal = palette(), g = geometry(w, h), { all, d, dx, plotR, profW, X: x } = g; if (!all.length) { chartInfo = null; c.fillStyle = pal.text; c.textAlign = 'center'; c.fillText('この時間足の約定データを待っています', w / 2, h / 2); return }
+  let min = Infinity, max = -Infinity; for (const b of all) { if (b.l < min) min = b.l; if (b.h > max) max = b.h } const margin = Math.max(tickSize() * 2, (max - min) * .08); min -= margin; max += margin; const extra = window.AF_TV?.extraRange?.(all, g); if (extra) { min = Math.min(min, extra[0]); max = Math.max(max, extra[1]) } const autoMin = min, autoMax = max; if (M) [min, max] = M.range(min, max);
+  if (state.priceBounds && state.priceBounds.max > state.priceBounds.min) ({ min, max } = state.priceBounds); M?.shown(min, max);
   const log = state.scale === 'log' && min > 0, lm = log ? Math.log(max) : 0, lr = log ? lm - Math.log(min) : 0, y = log ? p => d.top + (lm - Math.log(Math.max(p, 1e-12))) / lr * d.height : p => d.top + (max - p) / (max - min) * d.height, P = log ? v => Math.exp(lm - (v - d.top) / d.height * lr) : v => max - (v - d.top) / d.height * (max - min), base = all[0].c, label = axisLabel(base);
   for (const v of scaleTicks(min, max, d.height, base, log)) { const yy = crisp(y(v)); if (yy < d.top || yy > d.bottom) continue; line(c, d.left, yy, d.right, yy, pal.grid); c.fillStyle = pal.text; c.textAlign = 'left'; c.fillText(label(v), d.right + 7, yy + 3.5) }
   for (const k of timeTicks(all, g)) { const xx = crisp(x(k.i)); if (xx < d.left || xx > plotR) continue; line(c, xx, d.top, xx, d.bottom, pal.grid); const tw = c.measureText(k.text).width / 2; c.fillStyle = k.day ? pal.up : pal.text; c.textAlign = 'center'; c.fillText(k.text, Math.max(d.left + tw, Math.min(d.right - tw, xx)), d.bottom + 16) }
@@ -189,9 +189,9 @@ let drawChart = function () {
   if (profW) {
     const maxV = s.max || 1; for (const a of s.rows) { const yy = y(a.p); if (yy < d.top - 9 || yy > d.bottom + 9) continue; const rh = Math.max(1, Math.abs(y(a.p + state.profileStep) - yy) - .6), ww = profW * a.v / maxV, inside = a.p >= s.val && a.p <= s.vah, buy = a.vol ? a.buy / a.vol : 0; c.globalAlpha = a.p === s.poc ? 1 : inside ? .72 : .34; c.fillStyle = C.red; c.fillRect(d.right - ww, yy - rh / 2, ww, rh); c.fillStyle = C.green; c.fillRect(d.right - ww * buy, yy - rh / 2, ww * buy, rh); if (a.p === s.poc) { c.fillStyle = C.gold; c.fillRect(d.right - ww - 5, yy - Math.max(1, rh / 2), 4, Math.max(2, rh)) } } c.globalAlpha = 1; line(c, plotR + .5, d.top, plotR + .5, d.bottom, pal.grid)
   }
-  const last = chartLast(), lastY = y(last); if (state.mode === 'footprint') line(c, d.left, crisp(lastY), plotR, crisp(lastY), pal.priceLine + '66', [3, 5]);
+  const last = chartLast(), glide = M ? M.last(last) : last, lastY = y(glide); if (state.mode === 'footprint') line(c, d.left, crisp(lastY), plotR, crisp(lastY), pal.priceLine + '66', [3, 5]);
   if (state.mode === 'candle') {
-    drawBars(c, all, x, y, dx, d, pal);
+    drawBars(c, M ? M.bars(all, glide) : all, x, y, dx, d, pal);
   } else drawFootprint(c, g, y, min, max);
   if ($('showVA').checked && !state.replay) { let used = d.left + 5; for (const [p, label, col] of [[s.vah, 'VAH', pal.text], [s.poc, 'POC', C.gold], [s.val, 'VAL', pal.text]]) { const yy = crisp(y(p)); line(c, d.left, yy, plotR, yy, col, [5, 5]); c.fillStyle = col; c.textAlign = 'left'; c.fillText(label, used, yy - 5); used += 34 } }
   c.restore();
@@ -274,7 +274,7 @@ $('play').onclick = () => state.playing ? stop() : start();
 const chart = $('chart');
 /* Zoom around a fraction of the plot width so the bar under the cursor stays put. */
 function zoomTo(value, f = 1) { const before = plotCount(), len = plotRows().length, end = len - state.offset; state.zoom = Math.max(6, Math.min(ZOOM_MAX, value)); const after = plotCount(); state.offset = clampOffset(len - (end - (before - after) * (1 - f)), len); requestDraw() }
-chart.addEventListener('wheel', e => { e.preventDefault(); if (!chartInfo) return; const r = chart.getBoundingClientRect(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { state.offset = clampOffset(state.offset - (e.deltaX || e.deltaY) / chartInfo.dx); requestDraw(); return } const f = Math.max(0, Math.min(1, (e.clientX - r.left - chartInfo.d.left) / (chartInfo.plotR - chartInfo.d.left))); zoomTo(state.zoom * Math.exp(Math.max(-150, Math.min(150, e.deltaY)) * .0022), f) }, { passive: false });
+chart.addEventListener('wheel', e => { e.preventDefault(); if (!chartInfo) return; const r = chart.getBoundingClientRect(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { state.offset = clampOffset(state.offset - (e.deltaX || e.deltaY) / chartInfo.dx); requestDraw(); return } const f = Math.max(0, Math.min(1, (e.clientX - r.left - chartInfo.d.left) / (chartInfo.plotR - chartInfo.d.left))); AF_MOTION.zoom(Math.exp(Math.max(-150, Math.min(150, e.deltaY)) * .0022), f) }, { passive: false });
 chart.addEventListener('pointermove', e => {
   if (!chartInfo || !state.stats) return; const r = chart.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; state.hover = { x, y }; paintCursor();
   const a = chartInfo.all[Math.floor((x - chartInfo.d.left) / chartInfo.dx - chartInfo.shift)], tip = $('chartTooltip'); if (!a || x > chartInfo.plotR || y > chartInfo.d.bottom || y < chartInfo.d.top) { tip.style.display = 'none'; return }
@@ -282,11 +282,11 @@ chart.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return; tip.style.display = 'block'; tip.textContent = chartTime(a.t) + '\n高 ' + price(a.h) + '  安 ' + price(a.l) + '\nデルタ ' + (a.historical ? '—（過去足）' : signed(a.delta)) + '\n出来高 ' + formatQty(Math.max(a.actualVolume || 0, a.tot)); const tw = tip.offsetWidth; tip.style.left = (x + 16 + tw > chartInfo.plotR ? x - tw - 16 : x + 16) + 'px'; tip.style.top = Math.max(4, y - 84) + 'px';
 });
 chart.addEventListener('pointerleave', () => { state.hover = null; $('chartTooltip').style.display = 'none'; paintCursor(); const l = state.rows?.at(-1); if (l && state.stats) { setOHLC(l); put('barDelta', signed(l.delta), l.delta); put('cvdValue', signed(l.cvd), l.cvd) } });
-function stepZoom(k) { zoomTo(state.zoom * k) } function stepPan(amount) { state.offset = clampOffset(state.offset + amount); requestDraw() }
+function stepZoom(k) { AF_MOTION.zoom(k, 1) } function stepPan(amount) { AF_MOTION.pan(amount) }
 $('zoomOut').onclick = () => stepZoom(1.2); $('zoomIn').onclick = () => stepZoom(1 / 1.2); $('panBack').onclick = () => stepPan(plotCount() / 5); $('panForward').onclick = () => stepPan(-plotCount() / 5);
 
 $('settingsBtn').onclick = () => { $('vaPercent').value = state.va; $('imbalance').value = state.imbalance; $('imbalanceMode').value = state.imbalanceMode; $('settings').showModal() };
-$('importBtn').onclick = () => $('importDialog').showModal(); document.querySelectorAll('dialog .close').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('importBtn').onclick = () => { $('settings').close(); $('importDialog').showModal() }; document.querySelectorAll('dialog .close').forEach(b => b.onclick = () => b.closest('dialog').close());
 $('applySettings').onclick = () => { state.va = Math.min(95, Math.max(50, +$('vaPercent').value || 70)); state.imbalance = Math.min(10, Math.max(1.5, +$('imbalance').value || 3)); state.imbalanceMode = $('imbalanceMode').value; saveSettings(); $('settings').close(); recompute() };
 $('chooseFile').onclick = () => $('file').click();
 function parseCSV(raw) {
