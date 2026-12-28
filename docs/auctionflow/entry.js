@@ -1,0 +1,54 @@
+/* Number entry for drawings. While a tool is active, digits set the next point; while a drawing is selected, they move it. */
+(() => {
+const q = id => document.getElementById(id), ext = AF.ext, TV = AF_TV, box = q('tvNums'), esc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const usable = () => state.view === 'terminal' && !!state.stats && !!chartInfo?.all?.length, shapeOf = t => AF_SHAPES[t], parse = s => { const t = String(s).normalize('NFKC').replace(/[,\s]/g, ''); return t && /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN };
+const show = p => String(+(+p).toFixed(8)), fair = p => { const l = chartLast(); return Number.isFinite(p) && p > l * .2 && p < l * 5 }, need = t => shapeOf(t)?.clicks || (shapeOf(t)?.start || ['horizontal', 'text'].includes(t) ? 1 : 2);
+const labels = d => shapeOf(d.type)?.labels || (d.points.length === 1 ? ['価格'] : d.points.length === 2 ? ['始点', '終点'] : d.points.map((_, i) => i + 1 + '点目')), selected = () => ext.selected === null ? null : ext.drawings[ext.selected] || null;
+const priced = d => !shapeOf(d.type)?.freehand && !shapeOf(d.type)?.noPrice && d.type !== 'vertical' && d.points.length <= 8, entering = () => ext.drawTool !== 'cursor' && !shapeOf(ext.drawTool)?.freehand && ext.drawTool !== 'vertical' && !shapeOf(ext.drawTool)?.noPrice;
+let key = '', before = null, lastHover = null;
+
+/* Time of the next point: under the pointer, else a little to the right of the previous one. */
+function nextTime() { const i = chartInfo, h = state.hover || lastHover, bar = state.tf * 60000; if (h && h.x >= i.d.left && h.x <= i.plotR) { const p = AF.anchor(h.x, (i.d.top + i.d.bottom) / 2); if (p && (!ext.pending || Math.abs(p.t - (ext.path.at(-1) || ext.pending).t) >= bar * .5)) return p.t } const last = ext.path.at(-1) || ext.pending; return last ? last.t + bar * 12 : i.all[Math.floor(i.all.length * .75)].t }
+function render() {
+  const d = entering() ? null : selected(), k = !usable() || TV.hidden ? '' : entering() ? 'new:' + ext.drawTool + ':' + (ext.pending ? 1 + ext.path.length : 0) : d ? 'sel:' + ext.selected + ':' + d.type + ':' + d.points.length + ':' + !!d.lock : ''; if (k !== key) { key = k; before = null; build(k, d) } if (d) sync(d)
+}
+function build(k, d) {
+  box.innerHTML = ''; box.hidden = !k; if (!k) return; if (k.startsWith('new')) { const S = shapeOf(ext.drawTool), n = need(ext.drawTool), at = (ext.pending ? 1 + ext.path.length : 0) + 1, names = S?.labels; box.innerHTML = '<span>' + esc(TV.nameOf(ext.drawTool)) + (S?.open ? ' ' + at + '点目' : n > 1 ? ' ' + at + '/' + n + '点目' : '') + '</span><label>' + (names?.[0] || '価格') + '<input data-new inputmode="decimal" autocomplete="off" placeholder="数字でも可"></label><button type="button" data-ok>決定</button>' + (S?.open && ext.path.length ? '<button type="button" data-end>ここで終了</button>' : '') + '<button type="button" data-cancel aria-label="やめる">×</button>'; return }
+  const l = labels(d), S = shapeOf(d.type), off = d.lock ? ' disabled' : ''; if (!priced(d) && !S?.opts) { box.hidden = true; return }
+  box.innerHTML = (priced(d) ? d.points.map((_, i) => '<label>' + l[i] + '<input data-p="' + i + '" inputmode="decimal" autocomplete="off"' + off + '></label>').join('') : '') + (priced(d) && d.points.length === 2 && !S?.labels ? '<label>幅%<input data-w inputmode="decimal" autocomplete="off"' + off + '></label>' : '') + (S?.opts || []).map(([k, n]) => '<label>' + n + '<input data-o="' + k + '" inputmode="decimal" autocomplete="off"' + off + '></label>').join('');
+}
+function sync(d) { for (const i of box.querySelectorAll('input')) { if (i === document.activeElement) continue; const v = i.dataset.p != null ? show(d.points[i.dataset.p].p) : i.dataset.w != null ? ((d.points[1].p / d.points[0].p - 1) * 100).toFixed(2) : i.dataset.o ? d.o?.[i.dataset.o] ?? (shapeOf(d.type).opts.find(o => o[0] === i.dataset.o)?.[2] ?? '') : i.value; if (i.value !== String(v)) i.value = v; i.classList.remove('bad') } }
+function snapshot() { if (before) return; before = JSON.stringify(selected()); AF.checkpoint() }
+function apply(i) {
+  const d = selected(), v = parse(i.value); if (!d || d.lock) return false; let ok = false;
+  if (i.dataset.p != null) { ok = fair(v); if (ok) { snapshot(); d.points[i.dataset.p].p = v } } else if (i.dataset.w != null) { const p = d.points[0].p * (1 + v / 100); ok = Number.isFinite(v) && fair(p); if (ok) { snapshot(); d.points[1].p = +p.toFixed(8) } } else { ok = i.value.trim() === '' || v > 0; if (ok) { snapshot(); d.o = { ...d.o }; if (i.value.trim() === '') delete d.o[i.dataset.o]; else d.o[i.dataset.o] = v } }
+  i.classList.toggle('bad', !ok); if (ok) { AF.saveDrawings(); drawAll() } return ok;
+}
+function preview(i) { const v = parse(i.value), ok = fair(v); i.classList.toggle('bad', !!i.value && !ok); if (ok && ext.pending) { ext.preview = { t: nextTime(), p: v }; drawChart() } }
+function commit(i) { const v = parse(i.value); if (!fair(v)) return false; const t = nextTime(); AF.reveal([v]); i.blur(); AF.place({ t, p: v }); lastHover = null; state.hover = null; key = '?'; drawAll(); if (entering() && ext.pending) focus(box.querySelector('input'), ''); return true }
+function focus(i, text) { if (!i) return; i.focus(); if (text === undefined) i.select(); else { i.value = text; i.dispatchEvent(new Event('input', { bubbles: true })) } }
+box.addEventListener('input', e => e.target.dataset.new != null ? preview(e.target) : apply(e.target));
+box.addEventListener('focusin', e => { if (e.target.dataset.p != null) ext.lastHandle = +e.target.dataset.p }); box.addEventListener('focusout', () => { before = null; requestAnimationFrame(render) });
+box.addEventListener('keydown', e => {
+  const i = e.target; if (!i.matches('input') || e.isComposing) return; e.stopPropagation();
+  if (e.key === 'Enter') { e.preventDefault(); const isNew = i.dataset.new != null, done = isNew ? commit(i) : apply(i); if (done) { if (!isNew) { const d = selected(); if (i.dataset.o == null) AF.reveal(d.points.map(p => p.p)); i.blur(); drawAll() } return } const tf = TV.parseTf(i.value.normalize('NFKC')); if (tf) { i.blur(); AF.selectTimeframe(tf) } else notice('今の価格から離れすぎているか、数字ではありません') }
+  else if (e.key === 'Escape') { e.preventDefault(); if (before) { ext.drawings[ext.selected] = JSON.parse(before); ext.undo.pop(); AF.saveDrawings() } i.blur(); if (i.dataset.new != null) AF.setTool('cursor'); drawAll() }
+  else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && i.dataset.o == null) { e.preventDefault(); const s = e.key === 'ArrowUp' ? 1 : -1, m = e.shiftKey ? 10 : 1, v = parse(i.value), base = Number.isFinite(v) ? v : chartLast(); i.value = i.dataset.w != null ? (base + s * m * .1).toFixed(2) : show(Math.round(base / tickSize() + s * m) * tickSize()); i.dispatchEvent(new Event('input', { bubbles: true })) }
+});
+box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.ok != null) { const i = box.querySelector('input'); if (!commit(i)) focus(i) } else if (b.dataset.end != null) AF.finishOpen(); else AF.setTool('cursor') });
+/* Digits typed over the chart go to the tool in hand or to the selected drawing; otherwise they set the timeframe. */
+document.addEventListener('keydown', e => {
+  if (!usable() || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.target.matches('input,select,textarea') || document.querySelector('dialog[open]')) return; if (e.key === 'Enter' && AF.finishOpen()) { e.preventDefault(); e.stopImmediatePropagation(); return } const k = e.key.normalize('NFKC'); if (!/^[\d.]$/.test(k) || TV.hidden) return; const d = selected();
+  let i = null; if (entering()) { render(); i = box.querySelector('[data-new]') } else if (d && priced(d) && !d.lock) { render(); i = box.querySelector('[data-p="' + Math.min(ext.lastHandle ?? 0, d.points.length - 1) + '"]') } if (!i) return; e.preventDefault(); e.stopImmediatePropagation(); focus(i, k)
+}, true);
+q('chart').addEventListener('pointermove', e => { lastHover = AF.mouse(e) }); { let was = null; const base = TV.onDraw; TV.onDraw = () => { if (ext.selected !== was) { was = ext.selected; ext.lastHandle = 0 } base(); render() } } { const base = drawChart; drawChart = function () { base(); render() } }
+
+/* Settings dialog: every point's price and time, line style, text and tool options. */
+const more = q('drawMore'), jst = t => new Date(t + 9 * 36e5).toISOString().slice(0, 16), weights = [1, 2, 3, 4], dashes = [['', '実線'], ['dash', '破線'], ['dot', '点線']];
+TV.settingsOpen = d => {
+  if (!d) { more.innerHTML = ''; return } const S = shapeOf(d.type), l = labels(d), field = (n, h) => '<label><span>' + n + '</span>' + h + '</label>'; q('drawPriceFields').classList.toggle('hidden', !priced(d)); if (S?.labels) q('drawALabel').textContent = l[0]; q('drawBField').firstElementChild.textContent = d.points.length > 1 ? l[1] + '価格' : '終点価格'; if (d.points.length > 2) q('drawALabel').textContent = l[0] + '価格';
+  more.innerHTML = (priced(d) ? d.points.slice(2).map((p, i) => field(l[i + 2] + '価格', '<input data-mp="' + (i + 2) + '" inputmode="decimal" value="' + show(p.p) + '">')).join('') : '') + (S?.freehand || d.type === 'horizontal' ? '' : d.points.map((p, i) => field((d.points.length > 1 ? l[i] : '') + '日時', '<input type="datetime-local" data-mt="' + i + '" value="' + jst(p.t) + '">')).join('')) + (S?.opts || []).map(([k, n, v]) => field(n, '<input data-mo="' + k + '" inputmode="decimal" value="' + esc(d.o?.[k] ?? v) + '">')).join('') + (S?.text ? field('文字', '<textarea data-mx rows="2" maxlength="300">' + esc(d.text) + '</textarea>') : '') + field('線の太さ', '<select data-mw>' + weights.map(w => '<option' + ((d.w || 1) === w ? ' selected' : '') + '>' + w + '</option>').join('') + '</select>') + field('線の種類', '<select data-md>' + dashes.map(([k, n]) => '<option value="' + k + '"' + ((d.dash || '') === k ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>');
+};
+TV.settingsSave = d => { for (const i of more.querySelectorAll('[data-mp]')) { const v = parse(i.value); if (v > 0) d.points[i.dataset.mp].p = v } for (const i of more.querySelectorAll('[data-mt]')) { if (i.value === i.defaultValue) continue; const t = Date.parse(i.value + 'Z') - 9 * 36e5; if (Number.isFinite(t)) d.points[i.dataset.mt].t = t } for (const i of more.querySelectorAll('[data-mo]')) { const v = parse(i.value); d.o = { ...d.o }; if (v > 0) d.o[i.dataset.mo] = v; else delete d.o[i.dataset.mo] } const x = more.querySelector('[data-mx]'); if (x) d.text = x.value.trim(); const w = more.querySelector('[data-mw]'); if (w) { d.w = +w.value; d.dash = more.querySelector('[data-md]').value } };
+q('drawingSettings').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input') && !e.isComposing) { e.preventDefault(); q('saveDrawingSettings').click() } });
+})();

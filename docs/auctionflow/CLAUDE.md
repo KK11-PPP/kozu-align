@@ -1,4 +1,4 @@
-# Claude 用の開発引き継ぎ — AuctionFlow v13
+# Claude 用の開発引き継ぎ — AuctionFlow v14
 
 ## 目的
 個人のトレーダー向けに自作のプロフェッショナル分析ターミナルを継続開発する。日本語中心。ユーザーは見やすさ・分析機能・軽快なチャート操作を最重視。TradingView/MT5 の一般的なチャート操作、Bookmap の板・流動性分析、ES のセッション分析の考え方を参考にする。参考動画の高機能な分析ワークスペースの流れは維持するが、他社ソフトの独自 UI や資産を完全複製せず、AuctionFlow 独自の構成・見た目で実装する。
@@ -31,19 +31,21 @@
 参考動画の製品（FlowStateEGO）は考え方だけを参考にしている。名称、惑星の画面、戦車の画面、下部ドック等の固有デザインは使わない。
 
 ## ファイルと読み込み順（ビルドなし）
-config.js → app.js → live.js → shapes.js → terminal.js → heat.js → markets.js → desk.js → journal.js → lab.js → pro.js → studies.js → tv.js
+config.js → app.js → live.js → shapes.js → shapes2.js → terminal.js → heat.js → markets.js → desk.js → journal.js → lab.js → pro.js → studies.js → tv.js → entry.js
 CSS: style → terminal → workspace → obsidian → desk → pro → v12 → tv（後のものが優先。修正は tv.css に書く）
 - config.js: 起動モード。
 - app.js: 状態、集計、表示範囲、チャート描画、CSV。`drawChart` `drawAll` `render` `setView` などは後続ファイルが関数を包んで拡張する。
 - live.js: Coinbase / ブリッジ接続、差分集計、板の記録、自動再接続、履歴の補充。
 - terminal.js: DOM、描画、指標、配色、AMT、オーダーフロー、ESセッション。
-- heat.js: 流動性マップ。
+- heat.js: 流動性マップ。時間・価格の移動と拡大、濃淡の境目、大口指値の追跡、吸収の推定、価格別の列（板・増減・約定・デルタ）。設定は `AF_HEAT.H`。Bookmap は機能の考え方だけを参考にし、名称・画面素材は使わない。
 - markets.js: 全銘柄の価格配信、価格の帯、マーケットの追加表示。
 - desk.js: マーケット画面の土台。
 - journal.js: カレンダーとジャーナル。
 - lab.js: 補助チャート、ワークスペース、重要水準、日別分布、売買の色、板の攻防。
 - pro.js: TPO、検出イベント、アラート、バックアップ、キー操作、起動。
 - shapes.js: 描画の図形（レイ、チャネル、計測、ロング/ショート、ブラシ等）。
+- shapes2.js: 追加の描画（情報ライン、回帰トレンド、ピッチフォーク、フィボ各種、ギャン、パターン、エリオット、アンカーVWAP、期間の出来高分布、吹き出し等）。`make(名前, 点数, build)` が線分を返し、描画と当たり判定で共用する。メニューの並びは tv.js の `groups`、アイコンは `I`。
+- entry.js: 描画の数字入力（配置中・選択中）と設定画面の価格・日時・線種。
 - studies.js: `AF_STUDIES`。指標17種の計算。未来の足を参照しない。追加はここに1件足すだけ。
 - tv.js: 上部バー、描画ツール、右クリック、銘柄検索・比較、時間足の数字入力、期間ボタン、指標管理と下段、リプレイ、画像保存、キー操作。
 - manifest.webmanifest / sw.js / icon-*.png: ホーム画面への追加用。sw.js は通信優先で、相場データは保存しない。
@@ -64,14 +66,16 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 - リプレイ中は `plotRows()` が以降の足を隠す。チャートの部品は `state.rows` ではなく `plotRows()` を使う。
 - 目盛（通常・対数・％）は `chartInfo.y(v)` / `chartInfo.P(y)` で変換する。
 - 接続は開始から8秒応答がなければ、受信が20秒途絶えれば切って自動再接続する。
+- 「吸収」は、最良気配が同じ価格帯にいた間の約定が表示数量の最大の2倍以上で、その後に抜けなかった場所。L2データからの推定なので、必ず推定と表示する。
+- 描画の点の追加は `AF.place()` を通す（クリックと数字入力で共通）。
 - `confirm` / `alert` は使わない。`askConfirm()` と `notice()` を使う。
 
 ## 保存キー（壊さない）
 既存: events.v1 / journal.v1 / drawing.v1.* / fibLevels / indicators / chartColors / obsidian.v1 / axisWidth / timeAxisHeight / sidebarWidth / deskSide.v1 / lower
-追加: settings.v1 / overlays.v1 / alerts.v1 / domStep.v1 / heat.v1 / levels.v1 / split.v1 / workspaces.v1 / daily.v1 / pair.v1 / marketMode.v1 / lastCoin.v1 / calView.v1 / daynotes.v1 / journalOptions.v1 / tv.v1 / studies.v1（すべて `auctionflow.` で始まる）
+追加: settings.v1 / overlays.v1 / alerts.v1 / domStep.v1 / heat.v1 / levels.v1 / split.v1 / workspaces.v1 / daily.v1 / pair.v1 / marketMode.v1 / lastCoin.v1 / calView.v1 / daynotes.v1 / journalOptions.v1 / tv.v1 / studies.v1 / heat.v2 / heatView.v1（すべて `auctionflow.` で始まる）
 
 ## 検証の状況
-- 自動テスト: 既存機能64項目＋v12の33項目＋v13の52項目（5銘柄の受信、ワークスペース、水準、カレンダー・取引の取り込み、差分集計、欠損、再接続、間引き、時間足、板のまとめ幅、描画、軸、CSV、ジャーナル、バックアップ、ピンチ操作ほか）を Chrome で確認。Coinbase は同じ形式の模擬サーバーを使用。SMA・BB・EMA・MACD・RSI・ATR・一目・ストキャスは別実装（Python）と一致。
+- 自動テスト: 既存機能64項目＋v12の33項目＋v13の52項目＋v14の41項目（5銘柄の受信、ワークスペース、水準、カレンダー・取引の取り込み、差分集計、欠損、再接続、間引き、時間足、板のまとめ幅、描画、軸、CSV、ジャーナル、バックアップ、ピンチ操作ほか）を Chrome で確認。Coinbase は同じ形式の模擬サーバーを使用。SMA・BB・EMA・MACD・RSI・ATR・一目・ストキャスは別実装（Python）と一致。
 - ブリッジ: databento 0.94.0 の実際のレコード型で変換を確認。ブラウザとの受信・再接続は模擬ブリッジで確認。
 - 公開サイトで実際の Coinbase への接続・約定・板・価格の帯を確認（2026-12-28、短時間）。
 - 未検証: 実際の Coinbase 接続での長時間運用、契約済み Databento での実データ、スマホ実機、Safari / Firefox。

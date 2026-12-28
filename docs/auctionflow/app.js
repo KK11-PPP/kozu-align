@@ -82,6 +82,7 @@ function tickSize() { return liveCoin() ? symbols[state.symbol].live : state.imp
 /* Round, tradeable price steps: 1-2-5 (or 1-2-4-10 for quarter ticks), never below one tick. */
 function niceStep(raw, tick = tickSize()) { let m = Math.max(1, raw / tick), pow = 10 ** Math.floor(Math.log10(m) + 1e-9); const quarter = Math.abs(tick * 4 - Math.round(tick * 4)) < 1e-9 && tick % 1 !== 0; for (const s of quarter ? [1, 2, 4, 10] : [1, 2, 5, 10]) if (s * pow >= m - 1e-9) return s * pow * tick; return 10 * pow * tick }
 /* First index with t >= time in a time-sorted array. */
+function contrastText(hex){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return .299*r+.587*g+.114*b>157?'#182130':'#f4f7fc'}
 function lowerBound(a, time) { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m].t < time) lo = m + 1; else hi = m } return lo }
 function bucketTime(t, tf) { const d = new Date(t); if (tf === 43200) return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1); if (tf === 10080) { const day = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); return day - ((d.getUTCDay() + 6) % 7) * 86400000 } return Math.floor(t / (60000 * tf)) * (60000 * tf) }
 function newBar(time, p) { return { t: time, o: p, h: p, l: p, c: p, buy: 0, sell: 0, unknown: 0, tot: 0, delta: 0, cvd: 0, dHi: 0, dLo: 0, pv: 0, pv2: 0, trades: [] } }
