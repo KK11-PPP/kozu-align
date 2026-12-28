@@ -53,3 +53,4 @@ footer { height: 20px; min-height: 0 !important; padding: 0 12px !important; dis
 .desk-heading { padding: 0 14px !important; min-height: 46px; align-items: center } .desk-heading > div:first-child { display: flex; align-items: baseline; gap: 10px } .desk-heading h1, .desk-heading h2 { font-size: 15px !important; margin: 0 } .desk-heading span { font-size: 11.5px } .desk-heading .button { height: 30px; min-height: 0; font-size: 12.5px }
 .tv-bottom button.active { background: #2a2a2a !important; color: #fff !important }
 .panel-head > div:first-child:not(.seg) > h1, .panel-head > div:first-child:not(.seg) > h2 { flex: none }
+* { scrollbar-width: thin; scrollbar-color: #3a3a3a transparent } .menu-select { white-space: nowrap }
