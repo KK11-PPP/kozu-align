@@ -1,4 +1,4 @@
-# Claude 用の開発引き継ぎ — AuctionFlow v16
+# Claude 用の開発引き継ぎ — AuctionFlow v17
 
 ## 目的
 個人のトレーダー向けに自作のプロフェッショナル分析ターミナルを継続開発する。日本語中心。ユーザーは見やすさ・分析機能・軽快なチャート操作を最重視。TradingView/MT5 の一般的なチャート操作、Bookmap の板・流動性分析、ES のセッション分析の考え方を参考にする。参考動画の高機能な分析ワークスペースの流れは維持するが、他社ソフトの独自 UI や資産を完全複製せず、AuctionFlow 独自の構成・見た目で実装する。
@@ -32,7 +32,7 @@
 参考動画の製品（FlowStateEGO）は考え方だけを参考にしている。名称、惑星の画面、戦車の画面、下部ドック等の固有デザインは使わない。
 
 ## ファイルと読み込み順（ビルドなし）
-config.js → app.js → motion.js → live.js → shapes.js → shapes2.js → terminal.js → heat.js → markets.js → desk.js → journal.js → lab.js → pro.js → studies.js → tv.js → entry.js → label.js → research.js
+config.js → app.js → motion.js → live.js → shapes.js → shapes2.js → terminal.js → space.js → heat.js → markets.js → desk.js → journal.js → lab.js → pro.js → studies.js → tv.js → entry.js → label.js → research.js → cosmos.js
 CSS: style → terminal → workspace → obsidian → desk → pro → v12 → tv → clean（後のものが優先。修正は clean.css に書く）
 - config.js: 起動モード。
 - app.js: 状態、集計、表示範囲、チャート描画、CSV。`drawChart` `drawAll` `render` `setView` などは後続ファイルが関数を包んで拡張する。
@@ -47,6 +47,8 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 - shapes.js: 描画の図形（レイ、チャネル、計測、ロング/ショート、ブラシ等）。
 - shapes2.js: 追加の描画（情報ライン、回帰トレンド、ピッチフォーク、フィボ各種、ギャン、パターン、エリオット、アンカーVWAP、期間の出来高分布、吹き出し等）。`make(名前, 点数, build)` が線分を返し、描画と当たり判定で共用する。メニューの並びは tv.js の `groups`、アイコンは `I`。
 - motion.js: なめらかな動き。慣性スクロール、段階的な拡大、価格軸と現在値の線の追従。位置だけを動かし、表示する数値は必ず実際の値。OSの「視差効果を減らす」で無効になる（自動テストはこの設定で動かす）。
+- space.js: 3D共通（`AF_SPACE.cam` / `fit`＝全体が枠内に収まる倍率、色、なめらか補間）。流動性の3D（heat.js の `surface`）とマーケットの3D変動率（markets.js の `volSurface`）が使う。
+- cosmos.js / space.css: 「天体図」。中心＝現在値、半径＝現在値からの乖離率（平方根目盛）、岩＝大口指値、光＝受信した約定。天体の並びは `levels()`。
 - research.js / research.css: 「リサーチ」画面。`AF_RESEARCH` に計算（ルール6種の検証、前半70%・後半30%、81通りの数値比較、引き直し、EWMA変動率、分散比、注文コスト）、後半に画面。シグナルは足の確定で判断し次の足の始値で約定。損切りと利確が同じ足なら損切り扱い。足は Coinbase REST から300本ずつ取得し、未確定足は除く。
 - label.js: 描画に載せる文字と数字。`d.text` と `d.tag={h,v,s,c,n}`。
 - entry.js: 描画の数字入力（配置中・選択中）と設定画面の価格・日時・線種。
@@ -80,7 +82,7 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 追加: settings.v1 / overlays.v1 / alerts.v1 / domStep.v1 / heat.v1 / levels.v1 / split.v1 / workspaces.v1 / daily.v1 / pair.v1 / marketMode.v1 / lastCoin.v1 / calView.v1 / daynotes.v1 / journalOptions.v1 / tv.v1 / studies.v1 / heat.v2 / heatView.v1 / research.v1（すべて `auctionflow.` で始まる）
 
 ## 検証の状況
-- 自動テスト: 既存機能64項目＋v12の33項目＋v13の52項目＋v14の41項目＋v15の21項目＋v16の24項目（5銘柄の受信、ワークスペース、水準、カレンダー・取引の取り込み、差分集計、欠損、再接続、間引き、時間足、板のまとめ幅、描画、軸、CSV、ジャーナル、バックアップ、ピンチ操作ほか）を Chrome で確認。Coinbase は同じ形式の模擬サーバーを使用。SMA・BB・EMA・MACD・RSI・ATR・一目・ストキャスと、リサーチの検証（6ルール×4条件）は別実装（Python）と一致。
+- 自動テスト: 既存機能64項目＋v12の33項目＋v13の52項目＋v14の41項目＋v15の21項目＋v16の24項目＋v17の28項目（5銘柄の受信、ワークスペース、水準、カレンダー・取引の取り込み、差分集計、欠損、再接続、間引き、時間足、板のまとめ幅、描画、軸、CSV、ジャーナル、バックアップ、ピンチ操作ほか）を Chrome で確認。Coinbase は同じ形式の模擬サーバーを使用。SMA・BB・EMA・MACD・RSI・ATR・一目・ストキャスと、リサーチの検証（6ルール×4条件）は別実装（Python）と一致。
 - ブリッジ: databento 0.94.0 の実際のレコード型で変換を確認。ブラウザとの受信・再接続は模擬ブリッジで確認。
 - 公開サイトで実際の Coinbase への接続・約定・板・価格の帯を確認（2026-12-28、短時間）。
 - 未検証: 実際の Coinbase 接続での長時間運用、契約済み Databento での実データ、スマホ実機、Safari / Firefox。

@@ -17,13 +17,14 @@ for(let j=0;j<4;j++)for(let i=1;i<a.length;i++)lin(pr((i-1)/(a.length-1),j/3,a[i
 c.fillStyle='#bdbdbd';c.textAlign='left';c.fillText(tim(a[0].t),baseX,h-16);c.textAlign='right';c.fillText(tim(a.at(-1).t),w-13,h-16);c.textAlign='left';for(let j=0;j<4;j++){const p=pr(1,1,min+j*span/3);c.fillText(price(min+j*span/3),Math.min(w-79,p.x+7),p.y+4)}}
 window.renderMarketDesk=(rows)=>{
  if(state.view!=='markets')return;
+ rows=[...rows].sort((x,y)=>(x.p===null)-(y.p===null));
  const list=el('marketGrid'), key=rows.map(r=>[r.k,r.p,r.pct,r.status]).join('|')+'|'+state.symbol;
  if(list.dataset.key!==key){list.dataset.key=key;list.innerHTML=rows.map(r=>'<button class="desk-symbol '+(r.k===state.symbol&&!state.imported?'selected':'')+'" data-market-symbol="'+r.k+'"><span><b>'+r.k+'</b><small>'+esc(short[r.k])+'</small></span>'+AF_SPARK(r.k,r.pct===null||r.pct>=0)+'<span><b>'+(r.p===null?'—':fmt(r.p,symbolDigits(r.k,state.liveActive)))+'</b><small class="'+cls(r.pct)+'">'+(r.pct===null?esc(r.status):(r.pct>=0?'+':'')+r.pct.toFixed(2)+'%')+'</small></span></button>').join('')||'<p class="records-note">一致する銘柄がありません</p>'}
  const k=state.symbol,s=state.stats,a=(state.rows||[]).slice(-48), executed=a.filter(r=>!r.historical);set('marketHeadline',state.imported?'CSV 約定履歴':k+' · '+short[k]);set('marketDescription',state.imported?'CSV取込':state.liveActive?(LIVE.status==='live'?'リアルタイム受信中':'データ未接続 / 待機中'):'シミュレーション（架空データ）');set('marketScope',state.liveActive?'受信済みの銘柄のみ価格表示':'デモ価格 · リアルデータではありません');set('marketSpot',price(s?.last??a.at(-1)?.c));const ci=changeInfo(),pct=ci?ci.pct:null;set('marketMove',pct===null?'—':(pct>=0?'+':'')+pct.toFixed(2)+'% '+ci.label);el('marketMove').className=cls(pct);
  set('marketPeriod',el('timeframeSelect').selectedOptions[0]?.textContent+' · '+a.length+'本');
  if(!AF_MARKET_MODES[marketMode])set('marketCaption',marketMode==='surface'?'奥行＝安値・始値・終値・高値 / 高さ＝価格 / 横軸＝時間':'選択時間足 · 受信済みの価格履歴');
  el('marketSnapshot').innerHTML=[['高値',price(s?.hi)],['安値',price(s?.lo)],['VWAP',price(s?.vwap)]].map(([l,v])=>'<div>'+l+'<strong>'+v+'</strong></div>').join('');
- set('miniPriceValue',price(s?.last??a.at(-1)?.c));set('miniVolumeValue',s?formatQty(s.volume):'—');set('miniDeltaValue',s?signed(s.delta):'—');if(AF_MARKET_MODES[marketMode])AF_MARKET_MODES[marketMode](rows);else surface(a);mini('miniPrice',a.map(r=>r.c));mini('miniVolume',executed.map(r=>r.tot),'#bdbdbd',true);mini('miniDelta',executed.map(r=>r.cvd),'#e2e2e2');
+ set('miniPriceValue',price(s?.last??a.at(-1)?.c));set('miniVolumeValue',s?'買い '+formatQty(s.buy)+'　売り '+formatQty(s.sell):'—');set('miniDeltaValue',s?signed(s.delta):'—');if(AF_MARKET_MODES[marketMode])AF_MARKET_MODES[marketMode](rows);else surface(a);AF_MINI.candles('miniPrice',a);AF_MINI.flow('miniVolume',executed);if(marketMode==='vol')AF_VOL_WAKE();mini('miniDelta',executed.map(r=>r.cvd),'#e2e2e2');
 };
 el('marketGrid').onclick=e=>{const b=e.target.closest('[data-market-symbol]');if(b)choose(b.dataset.marketSymbol)};
 el('marketOpenChart').onclick=()=>setView('terminal');
