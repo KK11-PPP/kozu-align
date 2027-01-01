@@ -9,7 +9,7 @@
 <a class="skip" href="#main">本文へ</a>
 <canvas id="scene" aria-hidden="true"></canvas><div id="tags" aria-hidden="true"></div>
 <header class="bar"><a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM10 4h4v16h-4zM16 12h4v8h-4z"/></svg>AuctionFlow</a>
-<nav aria-label="ページ内" lang="en"><a href="#inside">Inside a candle</a><a href="#screens">Screens</a><a href="#tools">Tools</a><a href="#price">Pricing</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="ページ内" lang="en"><a href="#inside">Inside a candle</a><a href="#layouts">Layouts</a><a href="#screens">Screens</a><a href="#tools">Tools</a><a href="#price">Pricing</a><a href="#faq">FAQ</a></nav>
 <div class="lang"><b aria-current="true" aria-label="日本語">JP</b><a href="en/" lang="en" hreflang="en">EN</a></div><a class="btn small" href="#price" lang="en">See pricing</a></header>
 <main id="main">
 <section class="scene" data-scene="0" id="top"><div class="copy"><h1><span>ローソク足の</span><span>中を<i>、</i>見にいく。</span></h1><div><p>どの価格で、どれだけ買われ、売られたか。Execution、Liquidity、Order Flowをブラウザで見る、相場分析ツールです。</p><div class="acts"><a class="btn" href="#price">料金を見る</a><a class="btn line" href="../">開発版をひらく</a></div></div></div></section>
@@ -19,19 +19,24 @@
 <section class="scene" data-scene="4"><div class="copy"><h2><span>取引が集まった価格は<i>、</i></span><span>厚くなる。</span></h2><div><p>価格帯ごとのVolumeから、取引の中心を計算します。光っている段が、最も取引された価格です。</p></div></div></section>
 <section class="scene" data-scene="5"><div class="copy"><h2><span>大事な価格は<i>、</i></span><span>いまの価格を回っている。</span></h2><div><p>天体図の中心は、いまの価格。前日の高値や安値などが、離れている割合に応じた距離を回ります。</p></div></div></section>
 
+<section class="split" id="layouts" data-scene="6"><div class="stage"><div class="head"><h2><span>1枚でも<i>、</i></span><span>12枚でも。</span></h2><p>並べ方は37通り。1枚ごとに、28種類のチャート、時間足、銘柄を選べます。境目はドラッグで動かせます。スマホでは1枚ずつ切り替えて見ます。</p></div><div class="wall" id="wall" aria-hidden="true"><div><img data-src="img/ja/p-candle.webp" alt="" width="1650" height="1038"><span>ローソク足</span></div><div><img data-src="img/ja/p-footprint.webp" alt="" width="780" height="540"><span>Footprint</span></div><div><img data-src="img/ja/p-heat.webp" alt="" width="780" height="540"><span>Liquidity Map</span></div><div><img data-src="img/ja/p-tpo.webp" alt="" width="780" height="540"><span>TPO</span></div><div><img data-src="img/ja/p-dom.webp" alt="" width="780" height="540"><span>板（DOM）</span></div><div><img data-src="img/ja/p-cvd.webp" alt="" width="780" height="540"><span>CVD</span></div><div><img data-src="img/ja/p-renko.webp" alt="" width="780" height="540"><span>レンコ</span></div><div><img data-src="img/ja/p-svp.webp" alt="" width="780" height="540"><span>Volume Profile</span></div><div><img data-src="img/ja/p-delta.webp" alt="" width="780" height="540"><span>Delta</span></div><div><img data-src="img/ja/p-kagi.webp" alt="" width="780" height="540"><span>カギ足</span></div><div><img data-src="img/ja/p-volbar.webp" alt="" width="780" height="540"><span>出来高足</span></div><div><img data-src="img/ja/p-heikin.webp" alt="" width="780" height="540"><span>平均足</span></div></div></div></section>
+
 <section class="screens" id="screens" data-scene="6"><div class="pin"><div class="head"><h2>実際の画面。</h2><p>架空データで撮影し、白黒にしています。実際の画面には色がつきます。</p></div>
 <div class="track" id="track" tabindex="0" aria-label="画面の一覧。横に動かせます">
-<figure><img src="img/footprint.webp" width="1440" height="900" alt="フットプリント表示のチャートと板"><figcaption><b>Footprint</b>足の中の売りと買いを、価格ごとの数字で。</figcaption></figure>
-<figure><img src="img/liquidity-3d.webp" width="1440" height="900" alt="3Dの流動性マップ"><figcaption><b>Liquidity 3D</b>待っている注文の厚みを立体で。ドラッグで回せます。</figcaption></figure>
-<figure><img src="img/liquidity.webp" width="1440" height="900" alt="2Dの流動性マップ"><figcaption><b>Liquidity Map</b>大きな注文が、いつ置かれ、いつ消えたか。</figcaption></figure>
-<figure><img src="img/orbit.webp" width="1440" height="900" alt="天体図"><figcaption><b>天体図</b>重要な価格との距離を、ひと目で。</figcaption></figure>
-<figure><img src="img/orderflow.webp" width="1440" height="900" alt="オーダーフロー画面"><figcaption><b>Order Flow</b>買い手と売り手、いま押しているのはどちらか。</figcaption></figure>
-<figure><img src="img/markets.webp" width="1440" height="900" alt="マーケット画面"><figcaption><b>マーケット</b>銘柄の一覧と、3Dの変動率。</figcaption></figure>
+<figure><img src="img/ja/workspace.webp" width="1440" height="900" loading="lazy" decoding="async" alt="4枚に分けた画面"><figcaption><b>画面分割</b>Footprint、Liquidity、TPO、状況まとめを並べて。</figcaption></figure>
+<figure><img src="img/ja/trade.webp" width="1440" height="900" loading="lazy" decoding="async" alt="デモ口座の注文画面"><figcaption><b>デモ口座</b>架空の資金で注文。利確と損切りは、線をドラッグ。</figcaption></figure>
+<figure><img src="img/ja/footprint.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Footprint表示のチャートと板"><figcaption><b>Footprint</b>足の中の売りと買いを、価格ごとの数字で。</figcaption></figure>
+<figure><img src="img/ja/liquidity-3d.webp" width="1440" height="900" loading="lazy" decoding="async" alt="3DのLiquidity Map"><figcaption><b>Liquidity 3D</b>待っている注文の厚みを立体で。ドラッグで回せます。</figcaption></figure>
+<figure><img src="img/ja/liquidity.webp" width="1440" height="900" loading="lazy" decoding="async" alt="2DのLiquidity Map"><figcaption><b>Liquidity Map</b>大きな注文が、いつ置かれ、いつ消えたか。</figcaption></figure>
+<figure><img src="img/ja/orbit.webp" width="1440" height="900" loading="lazy" decoding="async" alt="天体図"><figcaption><b>天体図</b>重要な価格との距離を、ひと目で。</figcaption></figure>
+<figure><img src="img/ja/orderflow.webp" width="1440" height="900" loading="lazy" decoding="async" alt="オーダーフロー画面"><figcaption><b>Order Flow</b>買い手と売り手、いま押しているのはどちらか。</figcaption></figure>
+<figure><img src="img/ja/markets.webp" width="1440" height="900" loading="lazy" decoding="async" alt="マーケット画面"><figcaption><b>マーケット</b>銘柄の一覧と、3Dの変動率。</figcaption></figure>
 </div></div></section>
 
 <section class="tools" id="tools" data-scene="6"><h2 class="sr">できること</h2><dl id="lit">
 <div><dt>描く</dt><dd>トレンドライン、フィボナッチ、エリオット波動など、描画ツールは54種類。</dd></div>
-<div><dt>重ねる</dt><dd>移動平均、一目均衡表、RSI、MACDなど、指標は17種類。</dd></div>
+<div><dt>重ねる</dt><dd>移動平均やRSIから、Absorption、Stacked Imbalance、Icebergの推定まで。指標と表示は40種類以上。</dd></div>
+<div><dt>練習する</dt><dd>デモ口座で、実際の相場の板と約定をもとに売買を試せます。お金は動きません。</dd></div>
 <div><dt>試す</dt><dd>売買ルールを過去の足で検証。たまたまの好成績を見分けます。</dd></div>
 <div><dt>巻き戻す</dt><dd>リプレイで、過去の値動きをもう一度。</dd></div>
 <div><dt>振り返る</dt><dd>ジャーナルで、手法別、曜日別、時間帯別の成績を。</dd></div>
@@ -44,9 +49,10 @@
 
 <section class="faq" id="faq" data-scene="6"><h2>質問</h2><div>
 <details><summary>インストールは必要ですか？</summary><p>必要ありません。パソコン、タブレット、スマホのブラウザで開くと、そのまま使えます。</p></details>
-<details><summary>ここから注文できますか？</summary><p>できません。AuctionFlowは見て分析するためのツールで、取引口座にはつながりません。</p></details>
+<details><summary>ここから注文できますか？</summary><p>使えるのは、架空の資金で売買するデモ口座だけです。約定は、受信した板と約定から計算します。実際の取引口座への注文には対応していません。</p></details>
 <details><summary>どの銘柄が見られますか？</summary><p>開発版では、暗号資産、株価指数や金などの無期限先物、外国為替を表示しています。販売時の銘柄は、データ提供元との契約が決まってからお知らせします。</p></details>
 <details><summary>売買のタイミングを教えてくれますか？</summary><p>教えません。相場の情報を表示するツールで、特定の売買をすすめるものではありません。</p></details>
+<details><summary>英語でも使えますか？</summary><p>使えます。画面の右上で、日本語と英語を切り替えられます。</p></details>
 <details><summary>描いた線や記録は、どこに保存されますか？</summary><p>開発版では、お使いの端末のブラウザの中だけに保存されます。ほかの端末には引き継がれません。</p></details></div></section>
 
 <section class="scene last" data-scene="7"><div class="copy"><h2><span>中を<i>、</i>見てから決める。</span></h2><div class="acts"><a class="btn" href="#price">料金を見る</a><a class="btn line" href="../">開発版をひらく</a></div></div></section>
