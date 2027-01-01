@@ -8,7 +8,7 @@ function menu(x, y, items) { const m = q('tvMenu'); m.replaceChildren(...items.f
 document.addEventListener('pointerdown', e => { if (!q('tvMenu').contains(e.target)) q('tvMenu').hidden = true; if (!e.target.closest('.tv-group')) closeFly() }, true);
 const usable = () => !!state.stats && !!chartInfo?.all?.length, copy = t => navigator.clipboard.writeText(t).then(() => notice(t + ' をコピーしました'), () => notice('コピーできませんでした'));
 const addLine = p => { if (usable()) AF.addShape({ type: 'horizontal', points: [{ t: chartInfo.all.at(-1).t, p }] }) };
-const priceItems = p => [{ t: price(p) + ' にアラートを追加', k: 'Alt+A', f: () => AF_ALERT(p) }, { t: price(p) + ' に水平線を引く', k: 'Alt+H', f: () => addLine(p) }, { t: '価格をコピー', f: () => copy(String(+p.toFixed(8))) }];
+const priceItems = p => [...(window.AF_TRADE?.menu(p) || []), { t: price(p) + ' にアラートを追加', k: 'Alt+A', f: () => AF_ALERT(p) }, { t: price(p) + ' に水平線を引く', k: 'Alt+H', f: () => addLine(p) }, { t: '価格をコピー', f: () => copy(String(+p.toFixed(8))) }];
 const scaleItems = () => [{ t: '自動（データに合わせる）', on: !state.priceBounds, f: AF.resetPrice }, { t: '対数目盛', k: 'Alt+L', on: state.scale === 'log', f: () => setScale('log') }, { t: '%目盛', k: 'Alt+P', on: state.scale === 'percent', f: () => setScale('percent') }];
 const snapP = y => { const t = tickSize(); return Math.round(chartInfo.P(y) / t) * t };
 ch.addEventListener('contextmenu', e => {

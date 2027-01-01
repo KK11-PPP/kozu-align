@@ -135,3 +135,9 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 - `lang.js` + `lang-en.js` 表示言語。元の文は日本語のまま、画面に出る直前に置き換える。文を足したら `lang/extra.json` に訳を追加し `build.py` を実行(中のパスは環境に合わせる)。訳もれは `AF_LANG.missing`。
 - 主チャート以外の銘柄は足だけ(約定と板は主チャートの銘柄のみ受信)。推定のものは画面に「推定」と書く。未実装: ガンマ水準(オプションのデータがない)、発注。
 - 保存キー追加: `auctionflow.board.v1` `auctionflow.flow.v1` `auctionflow.look.v1` `auctionflow.colors.v1` `auctionflow.lang`
+
+## v29（2027-01-02）デモ口座の注文
+- `trade.js/.css`（`AF_TRADE`）。保存キー `auctionflow.paper.v1`。口座は live（実際の相場）と demo（架空の相場）で別。CSVとリプレイ中は注文不可。`engine` は画面に依存しない計算で test29.js が手計算と照合。
+- 約定: 成行は受信した板を上から消費、指値は並び順のあと、損切りは到達後に板の価格、利確は価格が抜けたとき。サイトを閉じている間は動かない。
+- リアル口座は未接続。接続先が決まったら `AF_TRADE.connect({place(order)})` に手元の中継プログラム経由でつなぐ。APIキーはサイトに入れない、保存しない、リポジトリに置かない。実注文は必ず確認を出す。
+- オプション（ガンマ）: 契約後に中継プログラム経由で足す予定。
