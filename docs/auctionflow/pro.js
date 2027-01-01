@@ -99,5 +99,7 @@ q('helpBtn').onclick = () => { q('settings').close(); q('helpDialog').showModal(
 /* ---------- start ---------- */
 window.AF_BOOT?.forEach(f => f());
 if (!window.AF_CONFIG.network) document.body.classList.add('preview');
-window.AF_CONFIG.start === 'live' ? startLive(store.get('auctionflow.lastCoin.v1', 'BTC') in symbols && isCoin(store.get('auctionflow.lastCoin.v1', 'BTC')) ? store.get('auctionflow.lastCoin.v1', 'BTC') : 'BTC') : startDemo(window.AF_CONFIG.symbol || 'NQ');
+/* A quote-only pair with no bars saved yet would open on an empty chart, so start on BTC instead. */
+const last = store.get('auctionflow.lastCoin.v1', 'BTC'), ready = last in symbols && isCoin(last) && (srcOf(last) !== 'gmo' || FEEDS.quoteBars(last).length >= 30);
+window.AF_CONFIG.start === 'live' ? startLive(ready ? last : 'BTC') : startDemo(window.AF_CONFIG.symbol || 'NQ');
 })();

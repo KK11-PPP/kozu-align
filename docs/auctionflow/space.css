@@ -17,3 +17,6 @@ body[data-workspace-view=cosmos] .instrument-band, body[data-workspace-view=cosm
 .quote-note { position: absolute; z-index: 4; left: 50%; bottom: 44px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: calc(100% - 100px); padding: 8px 8px 8px 14px; background: #181818; border: 1px solid #333; border-radius: 6px; color: #cfcfcf; font-size: 12.5px; line-height: 1.5 } .quote-note[hidden], .quote-note [hidden] { display: none } .quote-note .button { flex: none } @media (max-width: 600px) { .quote-note { flex-direction: column; align-items: stretch; width: calc(100% - 84px); left: 8px; transform: none } }
 @media (max-width: 1000px) { #marketGrid { max-height: 46vh; overflow-y: auto } } @media (max-width: 760px) { .market-list-panel #marketGrid { display: block !important; max-height: 46vh } #marketGrid .desk-symbol { width: 100% } }
 .metric > span { white-space: nowrap } @media (max-width: 1560px) { #perpMetric:not([hidden]) + .lastmetric { display: none } }
+/* The longer list scrolls inside its own share and never pushes the book, AMT or tape away. */
+.side .watch-row { flex: none } .side[data-side-view=all] .watchlist { flex: 0 0 auto; max-height: 32% } .side[data-side-view=all] .watchlist #watchRows { flex: 1 1 auto }
+@media (max-width: 760px) { .market-list-panel #marketGrid { max-height: 290px } }
