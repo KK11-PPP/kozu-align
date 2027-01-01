@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuctionFlow: see inside the candle</title>
+<meta name="description" content="How much was bought and sold at every price. AuctionFlow shows execution, liquidity and order flow in your browser.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><link rel="icon" href="../../icon-192.png">
+<link rel="alternate" hreflang="ja" href="https://kk11-ppp.github.io/kozu-align/auctionflow/site/"><link rel="alternate" hreflang="en" href="https://kk11-ppp.github.io/kozu-align/auctionflow/site/en/">
+<link rel="preload" href="../fonts/zen-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/zen-900.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas><div id="tags" aria-hidden="true"></div>
+<header class="bar"><a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM10 4h4v16h-4zM16 12h4v8h-4z"/></svg>AuctionFlow</a>
+<nav aria-label="On this page"><a href="#inside">Inside a candle</a><a href="#screens">Screens</a><a href="#tools">Tools</a><a href="#price">Pricing</a><a href="#faq">FAQ</a></nav>
+<div class="lang"><a href="../" lang="ja" hreflang="ja">日本語</a><b aria-current="true">EN</b></div><a class="btn small" href="#price">See pricing</a></header>
+<main id="main">
+<section class="scene" data-scene="0" id="top"><div class="copy"><h1><span>See inside</span><span>the candle.</span></h1><div><p>How much was bought, and how much was sold, at every price. AuctionFlow shows execution, liquidity and order flow in your browser.</p><div class="acts"><a class="btn" href="#price">See pricing</a><a class="btn line" href="../../">Open the preview</a></div></div></div></section>
+<section class="scene" data-scene="1" id="inside"><div class="copy"><h2><span>One candle.</span><span>Countless executions.</span></h2><div><p>An ordinary chart keeps four numbers: open, high, low and close. What happened in between is gone.</p></div></div></section>
+<section class="scene" data-scene="2"><div class="copy"><h2><span>Open it up:</span><span>sellers and buyers.</span></h2><div><p>The footprint splits every price into selling pressure on the left and buying pressure on the right. Glowing rows are the prices with the largest imbalance.</p></div></div></section>
+<section class="scene" data-scene="3"><div class="copy"><h2><span>Waiting orders</span><span>become terrain.</span></h2><div><p>The liquidity map records resting orders over time. Tall walls are large orders. The white line is the path price took.</p></div></div></section>
+<section class="scene" data-scene="4"><div class="copy"><h2><span>The busiest prices</span><span>grow thickest.</span></h2><div><p>Volume at each price shows where trading centred. The glowing ring is the most traded price.</p></div></div></section>
+<section class="scene" data-scene="5"><div class="copy"><h2><span>Key levels orbit</span><span>the current price.</span></h2><div><p>The current price sits at the centre. Levels such as yesterday’s high and low circle it, spaced by how far away they are in percent.</p></div></div></section>
+
+<section class="screens" id="screens" data-scene="6"><div class="pin"><div class="head"><h2>The real screens.</h2><p>Captured with simulated data and shown in black and white. The app itself is in colour, and currently in Japanese.</p></div>
+<div class="track" id="track" tabindex="0" aria-label="Screens, scrolls sideways">
+<figure><img src="../img/footprint.webp" width="1440" height="900" alt="Chart in footprint view with the order book"><figcaption><b>Footprint</b>Buys and sells inside each candle, price by price.</figcaption></figure>
+<figure><img src="../img/liquidity-3d.webp" width="1440" height="900" alt="Liquidity map in 3D"><figcaption><b>Liquidity 3D</b>The depth of resting orders. Drag to turn it.</figcaption></figure>
+<figure><img src="../img/liquidity.webp" width="1440" height="900" alt="Liquidity map in 2D"><figcaption><b>Liquidity Map</b>When large orders appeared, and when they left.</figcaption></figure>
+<figure><img src="../img/orbit.webp" width="1440" height="900" alt="Price orbit"><figcaption><b>Price orbit</b>Distance to key levels at a glance.</figcaption></figure>
+<figure><img src="../img/orderflow.webp" width="1440" height="900" alt="Order flow screen"><figcaption><b>Order Flow</b>Who is pushing now, buyers or sellers.</figcaption></figure>
+<figure><img src="../img/markets.webp" width="1440" height="900" alt="Markets screen"><figcaption><b>Markets</b>Your symbols, and volatility in 3D.</figcaption></figure>
+</div></div></section>
+
+<section class="tools" id="tools" data-scene="6"><h2 class="sr">Tools</h2><dl id="lit">
+<div><dt>Draw</dt><dd>54 drawing tools, including trend lines, Fibonacci and Elliott waves.</dd></div>
+<div><dt>Layer</dt><dd>17 indicators, including moving averages, Ichimoku, RSI and MACD.</dd></div>
+<div><dt>Test</dt><dd>Run a trading rule on past candles, with checks for results that were only luck.</dd></div>
+<div><dt>Rewind</dt><dd>Replay past price action, step by step.</dd></div>
+<div><dt>Review</dt><dd>A journal that breaks results down by setup, weekday and time of day.</dd></div>
+<div><dt>Alert</dt><dd>An on-screen notice when price reaches your level.</dd></div>
+</dl></section>
+
+<div class="band" aria-hidden="true"><p>Supply &amp; Demand<span>Absorption</span>Imbalance<span>Market Structure</span>Price Discovery</p></div>
+
+<section class="price" id="price" data-scene="6"><div class="ticket"><div><h2>AuctionFlow</h2><p>Every screen and every tool,<br>in one browser tab.</p></div><div><p class="amount" id="amount" lang="en">Coming Soon</p><p class="note" id="buyNote" role="status">Pricing will be announced when sales open.</p><button class="btn dark" id="buy" type="button">Buy (not open yet)</button></div></div></section>
+
+<section class="faq" id="faq" data-scene="6"><h2>FAQ</h2><div>
+<details><summary>Do I need to install anything?</summary><p>No. Open it in a browser on a computer, tablet or phone.</p></details>
+<details><summary>Can I place orders from it?</summary><p>No. AuctionFlow is for viewing and analysis. It does not connect to a trading account.</p></details>
+<details><summary>Which markets does it cover?</summary><p>The preview shows crypto, perpetual futures on stock indices, gold and others, and foreign exchange. The markets available at launch will be confirmed once data agreements are in place.</p></details>
+<details><summary>Does it tell me when to trade?</summary><p>No. It displays market information and does not recommend any trade.</p></details>
+<details><summary>Where are my drawings and journal saved?</summary><p>In the preview, only in the browser on your own device. They do not carry over to other devices.</p></details>
+<details><summary>Is the app available in English?</summary><p>Not yet. This page is in English, but the preview of the app is currently in Japanese.</p></details></div></section>
+
+<section class="scene last" data-scene="7"><div class="copy"><h2><span>Look inside.</span><span>Then decide.</span></h2><div class="acts"><a class="btn" href="#price">See pricing</a><a class="btn line" href="../../">Open the preview</a></div></div></section>
+</main>
+<footer><p>Trading crypto, futures and foreign exchange can lose you money. AuctionFlow displays market information and is not investment advice. The 3D pictures on this page are illustrations of how it works.</p><p>Seller information, terms of use and a privacy policy will be published before sales open.</p></footer>
+<script src="../scene.js"></script><script src="../site.js"></script></body></html>

@@ -1,30 +1,31 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AuctionFlow ローソク足の中を見る相場分析ツール</title>
-<meta name="description" content="どの価格で、どれだけ買われ、売られたか。約定と板をブラウザで見る相場分析ツール、AuctionFlow。">
+<meta name="description" content="どの価格で、どれだけ買われ、売られたか。Execution、Liquidity、Order Flowをブラウザで見る相場分析ツール、AuctionFlow。">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><link rel="icon" href="../icon-192.png">
+<link rel="alternate" hreflang="ja" href="https://kk11-ppp.github.io/kozu-align/auctionflow/site/"><link rel="alternate" hreflang="en" href="https://kk11-ppp.github.io/kozu-align/auctionflow/site/en/">
 <link rel="preload" href="fonts/zen-500.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/zen-900.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="site.css"></head>
 <body>
 <a class="skip" href="#main">本文へ</a>
 <canvas id="scene" aria-hidden="true"></canvas><div id="tags" aria-hidden="true"></div>
 <header class="bar"><a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM10 4h4v16h-4zM16 12h4v8h-4z"/></svg>AuctionFlow</a>
 <nav aria-label="ページ内"><a href="#inside">足の中</a><a href="#screens">画面</a><a href="#tools">できること</a><a href="#price">料金</a><a href="#faq">質問</a></nav>
-<a class="btn small" href="#price">料金を見る</a></header>
+<div class="lang"><b aria-current="true">日本語</b><a href="en/" lang="en" hreflang="en">EN</a></div><a class="btn small" href="#price">料金を見る</a></header>
 <main id="main">
-<section class="scene" data-scene="0" id="top"><div class="copy"><h1><span>ローソク足の</span><span>中を<i>、</i>見にいく。</span></h1><div><p>どの価格で、どれだけ買われ、売られたか。約定と板をブラウザで見る、相場分析ツールです。</p><div class="acts"><a class="btn" href="#price">料金を見る</a><a class="btn line" href="../">開発版をひらく</a></div></div></div></section>
-<section class="scene" data-scene="1" id="inside"><div class="copy"><h2><span>1本の足は<i>、</i></span><span>無数の約定でできている。</span></h2><div><p>ふつうのチャートに残るのは、始値、高値、安値、終値の4つだけ。途中で何があったかは消えています。</p></div></div></section>
-<section class="scene" data-scene="2"><div class="copy"><h2><span>ひらけば<i>、</i></span><span>売りと買いが見える。</span></h2><div><p>フットプリントは、価格ごとの売りと買いを左右に分けます。光っている段は、片方に大きく偏った価格です。</p></div></div></section>
-<section class="scene" data-scene="3"><div class="copy"><h2><span>待っている注文は<i>、</i></span><span>地形になる。</span></h2><div><p>流動性マップは、板に並ぶ指値を時間とともに記録します。高い壁は大きな注文、白い線は価格が通った道です。</p></div></div></section>
-<section class="scene" data-scene="4"><div class="copy"><h2><span>取引が集まった価格は<i>、</i></span><span>厚くなる。</span></h2><div><p>価格帯ごとの出来高から、取引の中心を計算します。光っている段が、最も取引された価格です。</p></div></div></section>
+<section class="scene" data-scene="0" id="top"><div class="copy"><h1><span>ローソク足の</span><span>中を<i>、</i>見にいく。</span></h1><div><p>どの価格で、どれだけ買われ、売られたか。Execution、Liquidity、Order Flowをブラウザで見る、相場分析ツールです。</p><div class="acts"><a class="btn" href="#price">料金を見る</a><a class="btn line" href="../">開発版をひらく</a></div></div></div></section>
+<section class="scene" data-scene="1" id="inside"><div class="copy"><h2><span>1本の足は<i>、</i></span><span>Executionの集まり。</span></h2><div><p>ふつうのチャートに残るのは、始値、高値、安値、終値の4つだけ。途中で何があったかは消えています。</p></div></div></section>
+<section class="scene" data-scene="2"><div class="copy"><h2><span>ひらけば<i>、</i></span><span>売りと買いが見える。</span></h2><div><p>Footprintは、価格ごとのSelling PressureとBuying Pressureを左右に分けます。光っている段は、Imbalanceが大きい価格です。</p></div></div></section>
+<section class="scene" data-scene="3"><div class="copy"><h2><span>待っている注文は<i>、</i></span><span>地形になる。</span></h2><div><p>Liquidity Mapは、待っている注文を時間とともに記録します。高い壁は大きな注文、白い線は価格が通った道です。</p></div></div></section>
+<section class="scene" data-scene="4"><div class="copy"><h2><span>取引が集まった価格は<i>、</i></span><span>厚くなる。</span></h2><div><p>価格帯ごとのVolumeから、取引の中心を計算します。光っている段が、最も取引された価格です。</p></div></div></section>
 <section class="scene" data-scene="5"><div class="copy"><h2><span>大事な価格は<i>、</i></span><span>いまの価格を回っている。</span></h2><div><p>天体図の中心は、いまの価格。前日の高値や安値などが、離れている割合に応じた距離を回ります。</p></div></div></section>
 
 <section class="screens" id="screens" data-scene="6"><div class="pin"><div class="head"><h2>実際の画面。</h2><p>架空データで撮影し、白黒にしています。実際の画面には色がつきます。</p></div>
 <div class="track" id="track" tabindex="0" aria-label="画面の一覧。横に動かせます">
-<figure><img src="img/footprint.webp" width="1440" height="900" alt="フットプリント表示のチャートと板"><figcaption><b>フットプリント</b>足の中の売りと買いを、価格ごとの数字で。</figcaption></figure>
-<figure><img src="img/liquidity-3d.webp" width="1440" height="900" alt="3Dの流動性マップ"><figcaption><b>3Dの板</b>指値の厚みを立体で。ドラッグで回せます。</figcaption></figure>
-<figure><img src="img/liquidity.webp" width="1440" height="900" alt="2Dの流動性マップ"><figcaption><b>流動性マップ</b>大きな指値が、いつ置かれ、いつ消えたか。</figcaption></figure>
+<figure><img src="img/footprint.webp" width="1440" height="900" alt="フットプリント表示のチャートと板"><figcaption><b>Footprint</b>足の中の売りと買いを、価格ごとの数字で。</figcaption></figure>
+<figure><img src="img/liquidity-3d.webp" width="1440" height="900" alt="3Dの流動性マップ"><figcaption><b>Liquidity 3D</b>待っている注文の厚みを立体で。ドラッグで回せます。</figcaption></figure>
+<figure><img src="img/liquidity.webp" width="1440" height="900" alt="2Dの流動性マップ"><figcaption><b>Liquidity Map</b>大きな注文が、いつ置かれ、いつ消えたか。</figcaption></figure>
 <figure><img src="img/orbit.webp" width="1440" height="900" alt="天体図"><figcaption><b>天体図</b>重要な価格との距離を、ひと目で。</figcaption></figure>
-<figure><img src="img/orderflow.webp" width="1440" height="900" alt="オーダーフロー画面"><figcaption><b>オーダーフロー</b>買い手と売り手、いま押しているのはどちらか。</figcaption></figure>
+<figure><img src="img/orderflow.webp" width="1440" height="900" alt="オーダーフロー画面"><figcaption><b>Order Flow</b>買い手と売り手、いま押しているのはどちらか。</figcaption></figure>
 <figure><img src="img/markets.webp" width="1440" height="900" alt="マーケット画面"><figcaption><b>マーケット</b>銘柄の一覧と、3Dの変動率。</figcaption></figure>
 </div></div></section>
 
@@ -37,7 +38,9 @@
 <div><dt>知らせる</dt><dd>決めた価格に届いたら、画面でお知らせ。</dd></div>
 </dl></section>
 
-<section class="price" id="price" data-scene="6"><div class="ticket"><div><h2>AuctionFlow</h2><p>すべての画面と分析機能を、<br>ブラウザひとつで。</p></div><div><p class="amount" id="amount">準備中</p><p class="note" id="buyNote" role="status">料金は、販売開始のときに発表します。</p><button class="btn dark" id="buy" type="button">購入する（準備中）</button></div></div></section>
+<div class="band" aria-hidden="true"><p>Supply &amp; Demand<span>Absorption</span>Imbalance<span>Market Structure</span>Price Discovery</p></div>
+
+<section class="price" id="price" data-scene="6"><div class="ticket"><div><h2>AuctionFlow</h2><p>すべての画面と分析機能を、<br>ブラウザひとつで。</p></div><div><p class="amount" id="amount" lang="en">Coming Soon</p><p class="note" id="buyNote" role="status">料金は、販売開始のときに発表します。</p><button class="btn dark" id="buy" type="button">購入する（準備中）</button></div></div></section>
 
 <section class="faq" id="faq" data-scene="6"><h2>質問</h2><div>
 <details><summary>インストールは必要ですか？</summary><p>必要ありません。パソコン、タブレット、スマホのブラウザで開くと、そのまま使えます。</p></details>

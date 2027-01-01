@@ -123,3 +123,6 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 - 文字を変えたら `python3 fonts.py <Zen Kaku Gothic New の ttf フォルダ>` で書体を作り直す。
 - `index.html#hq` は画質の自動調整を止める(撮影用)。
 - 購入は未実装。`SITE.checkout` が空の間は「準備中」と表示する。データ提供元の許諾が取れるまで販売しない。
+- 英語版は `site/en/index.html`。文章を変えるときは日本語版と両方直す。スクリプトと見た目は共通。
+- 用語は日本語版でも英語で書く(ユーザー指定)：Execution, Trading, Liquidity, Volume, Gravity, Buying Pressure, Selling Pressure, Supply & Demand, Order Flow, Imbalance, Absorption, Market Structure, Price Discovery。
+- 料金は「Coming Soon」。
