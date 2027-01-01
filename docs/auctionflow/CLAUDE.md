@@ -95,3 +95,11 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 5. アプリ化（まずホーム画面追加、次に必要ならストア用の包み込み）。
 
 ユーザーへの説明は日本語で、未実装や未検証を明示する。指示なしに取引や契約を行わない。
+
+## v18（2027-01-01）先物と現物為替
+- `feeds.js`: Coinbase以外の公開データ。`SRC`/`srcOf(k)`/`symLabel(k)`/`inCat(k)`/`quoteOnly()`、`FEEDS.connect|candles|load|lists|wire`。銘柄は `app.js` の `symbols` に `src`（hl/kr/gmo）`cat`（fut/fx）`label` を付けて追加する。`index.html` の `#symbol` にも足すこと。
+- Hyperliquid（無期限先物・dex名は `xyz:`）: `l2Book` の `fast:true` は5段・約0.5秒、通常は20段だが間隔が長いので、RESTで20段と粗い20段（`nSigFigs:4`）を交互に1秒ごと取得。流動性マップの記録は粗い板（`LIVE.wide`）だけを使い、刻みを混ぜない。約定は接続後だけ（過去分のAPIなし）。50秒以内に `ping` が必要。
+- Kraken（現物為替）: RESTは1秒1回程度なので順番待ち（`kraken()`）。足は各720本まで。約定IDは連番なので欠損数を数えられる。円ペアは取引がほぼ無く使わない。
+- GMOコイン（円ペア）: WebSocketのレートだけ。REST（過去の足）はCORSで読めない。受信した1分足を `auctionflow.quotes.v1.*` に最大3000本保存。出来高＝レートが動いた回数、買い・売り・板は「—」。`status` が OPEN 以外は時間外。
+- 為替の1日の区切りはNY17時、それ以外の公開銘柄はUTC。
+- 検査: `tools/test18.js`（40件）。

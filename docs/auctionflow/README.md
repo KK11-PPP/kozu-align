@@ -33,3 +33,6 @@ CME データの利用許可を含む Databento の契約が別途必要です�
 API キーは画面には入力しません。別のサーバーで動かすときは TLS を用意して wss:// を使い、AUCTIONFLOW_ORIGIN に画面のアドレスを設定します。
 
 公開サイトからブリッジにつなぐときは、AUCTIONFLOW_ORIGIN に https://kk11-ppp.github.io を設定します。
+
+## v18 で増えた銘柄
+先物（契約不要・Hyperliquidの無期限先物）11、現物為替10（円の4ペアはGMOコイン、ほかはKraken）。CMEの先物そのものは、従来どおりデータ契約とブリッジが必要です。

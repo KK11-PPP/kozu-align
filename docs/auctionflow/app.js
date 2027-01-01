@@ -13,7 +13,28 @@ const symbols = {
   SOL: { name: 'ソラナ / 米ドル', short: 'ソラナ', base: 60.95, tick: .01, vol: .022, seed: 70, product: 'SOL-USD', live: .01 },
   XRP: { name: 'XRP / 米ドル', short: 'XRP', base: .8113, tick: .0001, vol: .0003, seed: 80, product: 'XRP-USD', live: .0001 },
   PAXG: { name: '金トークン PAXG / 米ドル', short: '金トークン', base: 3612, tick: .1, vol: .5, seed: 90, product: 'PAXG-USD', live: .01 },
-  CL: { name: 'WTI原油先物', base: 82.45, tick: .01, vol: .035, seed: 50 }
+  CL: { name: 'WTI原油先物', base: 82.45, tick: .01, vol: .035, seed: 50 },
+  US100: { name: 'NASDAQ100 無期限先物', short: 'NASDAQ100', base: 27227, tick: 1, vol: 7, seed: 110, product: 'xyz:XYZ100', live: 1, src: 'hl', cat: 'fut' },
+  US500: { name: 'S&P500 無期限先物', short: 'S&P500', base: 7253, tick: 0.1, vol: 1.2, seed: 111, product: 'xyz:SP500', live: 0.1, src: 'hl', cat: 'fut' },
+  GOLD: { name: '金 無期限先物', short: '金', base: 3580.9, tick: 0.1, vol: 0.5, seed: 112, product: 'xyz:GOLD', live: 0.1, src: 'hl', cat: 'fut' },
+  SILVER: { name: '銀 無期限先物', short: '銀', base: 42.29, tick: 0.001, vol: 0.012, seed: 113, product: 'xyz:SILVER', live: 0.001, src: 'hl', cat: 'fut' },
+  WTI: { name: 'WTI原油 無期限先物', short: 'WTI原油', base: 80.687, tick: 0.001, vol: 0.018, seed: 114, product: 'xyz:CL', live: 0.001, src: 'hl', cat: 'fut' },
+  BRENT: { name: 'ブレント原油 無期限先物', short: 'ブレント原油', base: 90.08, tick: 0.001, vol: 0.02, seed: 115, product: 'xyz:BRENTOIL', live: 0.001, src: 'hl', cat: 'fut' },
+  NATGAS: { name: '天然ガス 無期限先物', short: '天然ガス', base: 2.6734, tick: 0.0001, vol: 0.0012, seed: 116, product: 'xyz:NATGAS', live: 0.0001, src: 'hl', cat: 'fut' },
+  COPPER: { name: '銅 無期限先物', short: '銅', base: 6.0285, tick: 0.0001, vol: 0.0015, seed: 117, product: 'xyz:COPPER', live: 0.0001, src: 'hl', cat: 'fut' },
+  BTCF: { name: 'ビットコイン 無期限先物', short: 'ビットコイン', base: 49345, tick: 1, vol: 9, seed: 118, product: 'BTC', live: 1, src: 'hl', cat: 'fut', label: 'BTC先物' },
+  ETHF: { name: 'イーサリアム 無期限先物', short: 'イーサリアム', base: 1600.5, tick: 0.1, vol: 0.45, seed: 119, product: 'ETH', live: 0.1, src: 'hl', cat: 'fut', label: 'ETH先物' },
+  JPYF: { name: 'ドル円 無期限先物', short: 'ドル円先物', base: 163.13, tick: 0.01, vol: 0.02, seed: 120, product: 'xyz:JPY', live: 0.01, src: 'hl', cat: 'fut', label: 'ドル円先物' },
+  USDJPY: { name: '米ドル / 円', short: 'ドル円', base: 162.9, tick: 0.001, vol: 0.009, seed: 130, product: 'USD_JPY', live: 0.001, src: 'gmo', cat: 'fx', label: 'USD/JPY' },
+  EURJPY: { name: 'ユーロ / 円', short: 'ユーロ円', base: 171.7, tick: 0.001, vol: 0.01, seed: 131, product: 'EUR_JPY', live: 0.001, src: 'gmo', cat: 'fx', label: 'EUR/JPY' },
+  GBPJPY: { name: 'ポンド / 円', short: 'ポンド円', base: 206.3, tick: 0.001, vol: 0.014, seed: 132, product: 'GBP_JPY', live: 0.001, src: 'gmo', cat: 'fx', label: 'GBP/JPY' },
+  AUDJPY: { name: '豪ドル / 円', short: '豪ドル円', base: 105.4, tick: 0.001, vol: 0.007, seed: 133, product: 'AUD_JPY', live: 0.001, src: 'gmo', cat: 'fx', label: 'AUD/JPY' },
+  EURUSD: { name: 'ユーロ / 米ドル', short: 'ユーロドル', base: 1.05276, tick: 1e-05, vol: 6e-05, seed: 140, product: 'EUR/USD', live: 1e-05, src: 'kr', cat: 'fx', label: 'EUR/USD' },
+  GBPUSD: { name: 'ポンド / 米ドル', short: 'ポンドドル', base: 1.26798, tick: 1e-05, vol: 7e-05, seed: 141, product: 'GBP/USD', live: 1e-05, src: 'kr', cat: 'fx', label: 'GBP/USD' },
+  AUDUSD: { name: '豪ドル / 米ドル', short: '豪ドル米ドル', base: 0.64689, tick: 1e-05, vol: 4e-05, seed: 142, product: 'AUD/USD', live: 1e-05, src: 'kr', cat: 'fx', label: 'AUD/USD' },
+  USDCAD: { name: '米ドル / カナダドル', short: 'ドルカナダ', base: 1.44593, tick: 1e-05, vol: 7e-05, seed: 143, product: 'USD/CAD', live: 1e-05, src: 'kr', cat: 'fx', label: 'USD/CAD' },
+  USDCHF: { name: '米ドル / スイスフラン', short: 'ドルスイス', base: 0.87429, tick: 1e-05, vol: 5e-05, seed: 144, product: 'USD/CHF', live: 1e-05, src: 'kr', cat: 'fx', label: 'USD/CHF' },
+  EURGBP: { name: 'ユーロ / ポンド', short: 'ユーロポンド', base: 0.83028, tick: 1e-05, vol: 4e-05, seed: 145, product: 'EUR/GBP', live: 1e-05, src: 'kr', cat: 'fx', label: 'EUR/GBP' }
 };
 const state = {
   symbol: 'NQ', tf: 1, mode: 'candle', profile: 'volume', heat: '2d', view: 'terminal', cursor: 75,
@@ -44,10 +65,10 @@ function notice(text, kind = '') { const box = $('toasts'), n = document.createE
 const fmtCache = new Map();
 function nf(min, max) { const k = min * 20 + max; let f = fmtCache.get(k); if (!f) fmtCache.set(k, f = new Intl.NumberFormat('en-US', { minimumFractionDigits: min, maximumFractionDigits: max })); return f }
 const fmt = (n, p = 0) => Number.isFinite(n) ? nf(p, p).format(n) : '—';
-/* Coinbase products need no contract. liveCoin() is true while one of them is the live instrument. */
+/* isCoin = any public source that needs no contract (Coinbase, Hyperliquid, Kraken, GMO). See feeds.js. */
 const isCoin = k => !!symbols[k]?.product;
 const liveCoin = () => state.liveActive && isCoin(state.symbol);
-const decimals = tick => tick >= 1 ? 0 : tick >= .1 ? 1 : tick >= .01 ? 2 : 4;
+const decimals = tick => tick >= 1 ? 0 : tick >= .1 ? 1 : tick >= .01 ? 2 : tick >= .001 ? 3 : tick >= .0001 ? 4 : 5;
 const symbolDigits = (k, live) => k === 'NQ' || k === 'ES' ? 2 : decimals(live && symbols[k].live || symbols[k].tick);
 const digits = () => state.imported ? state.importDigits : symbolDigits(state.symbol, state.liveActive);
 const qtyDigits = n => { const a = Math.abs(n); return a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= .1 ? 3 : 5 };

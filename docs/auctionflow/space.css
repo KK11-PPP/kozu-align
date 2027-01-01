@@ -9,3 +9,11 @@ body[data-workspace-view=cosmos] .instrument-band, body[data-workspace-view=cosm
 @media (max-width: 1000px) { #cosmos:not(.hidden) { overflow: visible } .cs, .cs-side { display: block; height: auto } .cs .canvaswrap { height: 430px; flex: none } .cs .panel { margin-bottom: 1px } .cs-bar { flex-wrap: wrap } .cs-foot { line-height: 1.6 } }
 .mini-two { font-size: 14px !important }
 @media (min-width: 1001px) and (max-width: 1150px) { .navbtn { padding: 0 9px !important } }
+
+/* ---------- symbol categories (v18) ---------- */
+.cats { display: flex; flex: none; gap: 2px; padding: 6px 8px; border-bottom: 1px solid var(--hair, #242424) } .cats button { flex: 1; min-width: 0; height: 28px; padding: 0 4px; border: 0; border-radius: 4px; background: none; color: #a5a5a5; font-size: 12px; white-space: nowrap; cursor: pointer } .cats button:hover { background: #1a1a1a; color: #eee } .cats button.active { background: #262626; color: #fff }
+#watchRows { overflow-y: auto; min-height: 0 } .watch-row[hidden] { display: none } #perpMetric[hidden] { display: none } .market-list-panel { display: flex; flex-direction: column; min-height: 0 } #marketGrid { overflow-y: auto; min-height: 0; flex: 1 }
+.side .watchlist { flex-direction: column } @media (max-width: 1000px) { .cats button { height: 38px; font-size: 13px } }
+.quote-note { position: absolute; z-index: 4; left: 50%; bottom: 44px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: calc(100% - 100px); padding: 8px 8px 8px 14px; background: #181818; border: 1px solid #333; border-radius: 6px; color: #cfcfcf; font-size: 12.5px; line-height: 1.5 } .quote-note[hidden], .quote-note [hidden] { display: none } .quote-note .button { flex: none } @media (max-width: 600px) { .quote-note { flex-direction: column; align-items: stretch; width: calc(100% - 84px); left: 8px; transform: none } }
+@media (max-width: 1000px) { #marketGrid { max-height: 46vh; overflow-y: auto } } @media (max-width: 760px) { .market-list-panel #marketGrid { display: block !important; max-height: 46vh } #marketGrid .desk-symbol { width: 100% } }
+.metric > span { white-space: nowrap } @media (max-width: 1560px) { #perpMetric:not([hidden]) + .lastmetric { display: none } }
