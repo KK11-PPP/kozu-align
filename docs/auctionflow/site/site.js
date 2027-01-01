@@ -8,9 +8,9 @@ $('buy').onclick = () => { if (SITE.checkout) location.href = SITE.checkout; els
 
 /* Small labels that stay on the 3D picture: [scene, text, point] */
 const TAGS = [[2, 'Selling Pressure', [-.95, .5, 0]], [2, 'Buying Pressure', [.95, .62, 0]], [3, T('大きな注文', 'Large orders'), [.95, .42, -.3]], [3, T('価格が通った道', 'Path of price'), [.02, -.5, 1.3]], [4, T('最も取引された価格', 'Most traded price'), [0, .24, 0]], [5, T('いまの価格', 'Current price'), [0, .36, 0]]].map(([s, t, p]) => { const e = document.createElement('span'); e.textContent = t; $('tags').append(e); return { s, p, e } });
-const secs = [...document.querySelectorAll('[data-scene]')], track = $('track'), figs = [...track.children], lit = [...$('lit').children], band = document.querySelector('.band'), screens = $('screens'), copies = [...document.querySelectorAll('.copy')]; let marks = [], shown = 0, run = 0, last = '', before = 0;
+const secs = [...document.querySelectorAll('[data-scene]')], track = $('track'), figs = [...track.children], lit = [...$('lit').children], band = document.querySelector('.band'), screens = $('screens'), copies = [...document.querySelectorAll('.scene:not(.last) .copy')], bar = document.querySelector('.bar'); let marks = [], shown = 0, run = 0, last = '', before = 0;
 function measure() {
-  const wide = innerWidth > 820, vh = innerHeight; track.style.transform = ''; run = wide ? Math.max(0, track.scrollWidth - innerWidth) : 0; screens.style.setProperty('--run', run + 'px');
+  const wide = innerWidth > 820 && innerHeight > 520, vh = innerHeight; track.style.transform = ''; run = wide ? Math.max(0, track.scrollWidth - innerWidth) : 0; screens.style.setProperty('--run', run + 'px');
   marks = secs.map(s => { const r = s.getBoundingClientRect(), y = r.top + scrollY, k = +s.dataset.scene; return { k, a: k ? y - vh * .1 : 0, b: k === 7 ? 1e9 : y + Math.max(0, r.height - vh * .96) } });
 }
 /* A picture holds while its text is pinned and re-forms while the page moves to the next one. */
@@ -18,7 +18,8 @@ function progress(y) { for (let i = 0; i < marks.length; i++) { const m = marks[
 function paint(t) {
   const target = progress(scrollY), still = !SC || SC.still; shown = still ? target : shown + (target - shown) * (1 - Math.exp(-Math.min(200, t - before) / 130)); if (Math.abs(target - shown) < .0005) shown = target; before = t;
   const rr = screens.getBoundingClientRect(); if (rr.top < innerHeight && rr.bottom > 0) { if (run) track.style.transform = 'translateX(' + -clamp(-rr.top, 0, run) + 'px)'; for (const f of figs) { const r = f.getBoundingClientRect(), d = clamp((r.left + r.width / 2 - innerWidth / 2) / innerWidth, -1, 1); if (run && !still) f.style.setProperty('--r', d * -24 + 'deg'); f.style.setProperty('--l', (1 - clamp(Math.abs(d) * .75, 0, .6)).toFixed(3)) } }
-  for (const c of copies) { const b = c.getBoundingClientRect().bottom / innerHeight; if (b > 0 && b < 1.3) c.style.opacity = clamp((b - .55) / .35, 0, 1).toFixed(3) }
+  for (const c of copies) { const b = c.getBoundingClientRect().bottom / innerHeight; if (b > -.5) c.style.opacity = clamp((b - .68) / .26, 0, 1).toFixed(3) }
+  bar.classList.toggle('solid', target > 5.9 && target < 6.9);
   for (const e of lit) { const r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) e.style.setProperty('--o', (.12 + .88 * (1 - clamp(Math.abs((r.top + r.height / 2) / innerHeight - .5) * 3.4 - .35, 0, 1))).toFixed(3)) }
   { const r = band.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && !still) band.firstElementChild.style.transform = 'translateX(' + (-clamp(1 - r.bottom / (innerHeight + r.height), 0, 1) * Math.max(0, band.firstElementChild.scrollWidth - innerWidth)).toFixed(1) + 'px)' }
   const key = shown + '|' + innerWidth + innerHeight; if (SC && !(still && key === last) && !document.hidden) { const v = SC.draw(shown, t); if (!still || document.fonts.status === 'loaded') last = key; for (const g of TAGS) { const on = Math.abs(shown - g.s) < .02; g.e.classList.toggle('show', on); if (on) { const [x, y] = SC.spot(g.p, v.i === g.s ? v.ya : v.yb); g.e.style.transform = `translate(${clamp(x, 8, innerWidth - g.e.offsetWidth - 8).toFixed(1)}px,${(y - 62).toFixed(1)}px)` } } } requestAnimationFrame(paint)
