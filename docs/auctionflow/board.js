@@ -222,3 +222,5 @@ q('splitSelect').onchange = () => { const n = +q('splitSelect').value, now = get
 { const v = store.get(KEY); set(v || legacy(store.get('auctionflow.split.v1', {})), !!v) }
 return { L, count, get, set, legacy, choose, pickType, zoomPane, openPop, closePop, statRows, STATS, dayProfiles, seriesFor, within, execBars, brief, pressure, flowBars, dirty, sync: syncButtons, get els() { return els }, get state() { return S } };
 })();
+/* The toolbar keeps every button reachable on laptop widths: less used parts fold first. */
+{ const bar = document.querySelector('.tv-top'), fit = () => { bar.dataset.fit = innerWidth <= 1000 ? '' : bar.clientWidth < 975 ? 's' : bar.clientWidth < 1120 ? 'm' : '' }; new ResizeObserver(fit).observe(bar); fit() }

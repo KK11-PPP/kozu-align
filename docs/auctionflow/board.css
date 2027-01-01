@@ -14,3 +14,6 @@
 .menu-select:has(#splitSelect) { display: none }
 @media (max-width: 700px) { .bd-pop.types { width: calc(100vw - 16px) } .bd-pop button[data-v] { min-height: 38px } #chartTypeBtn span { max-width: 96px; overflow: hidden; text-overflow: ellipsis } .bd-pane header button { height: 27px } }
 .iconbutton.lang { font-size: 12px; font-weight: 600; width: auto; padding: 0 7px }
+.tv-top[data-fit=m] :is(#tvUndo, #tvRedo), .tv-top[data-fit=s] :is(#tvUndo, #tvRedo), .tv-top[data-fit=s] #timeframes button[data-tf="60"] { display: none } .tv-top:is([data-fit=m], [data-fit=s]) .tv-symbol b { max-width: 82px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .tv-top[data-fit=s] .tv-symbol b { max-width: 68px } .tv-top[data-fit=s] #chartTypeBtn span { max-width: 74px; overflow: hidden; text-overflow: ellipsis }
+/* Footprintの表示えらびが出て狭いときは、種類の名前をたたんで右端のボタンを残す */
+.tv-top:is([data-fit=m], [data-fit=s]):has(#fpStyle:not(.hidden)) #chartTypeBtn span, .tv-top[data-fit=s]:has(#fpStyle:not(.hidden)) #tvCompareBtn { display: none }
