@@ -116,3 +116,10 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 ## v21（2027-01-01）配色を鮮やかに
 - 初期色: 買い `#00d492` / 売り `#ff4a5f`、アクセント青 `--accent`。ローソク足の初期配色は `presets.vivid`。旧初期値（obsidian）のままの人だけ一度だけ自動移行（`auctionflow.vivid.v1`）、自分で変えた色は残す。旧配色は設定の「ブラック / 銀」「淡いグリーン / レッド」。
 - 文字は背景との差 4.5:1 以上（`tools/test21.js` で検査）。
+
+## 紹介サイト (site/)
+- `site/index.html` `site.css` `scene.js`(WebGL2の立体) `site.js`(スクロール、料金設定 `SITE`)。URLは `…/auctionflow/site/`。販売開始まで `noindex`。
+- 黒・銀・白い光だけ。色は使わない(ユーザー指定)。参考サイトのロゴ、文章、画面は写さない。
+- 文字を変えたら `python3 fonts.py <Zen Kaku Gothic New の ttf フォルダ>` で書体を作り直す。
+- `index.html#hq` は画質の自動調整を止める(撮影用)。
+- 購入は未実装。`SITE.checkout` が空の間は「準備中」と表示する。データ提供元の許諾が取れるまで販売しない。

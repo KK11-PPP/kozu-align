@@ -1,0 +1,5 @@
+# Rebuild the small font files after changing any text: python3 fonts.py <folder with ZenKakuGothicNew-Medium.ttf and -Black.ttf>
+import subprocess,sys,os
+t=''.join(open(f).read() for f in ('index.html','site.js','scene.js'))+''.join(map(chr,range(32,127)))+'0123456789¥円月年：'
+for n,w in (('Medium',500),('Black',900)):
+    subprocess.run(['pyftsubset',os.path.join(sys.argv[1],f'ZenKakuGothicNew-{n}.ttf'),'--text='+t,f'--output-file=fonts/zen-{w}.woff2','--flavor=woff2','--layout-features=*'],check=True); print(w,os.path.getsize(f'fonts/zen-{w}.woff2'))
