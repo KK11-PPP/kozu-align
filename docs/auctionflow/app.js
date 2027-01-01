@@ -69,6 +69,7 @@ const fmt = (n, p = 0) => Number.isFinite(n) ? nf(p, p).format(n) : '—';
 const isCoin = k => !!symbols[k]?.product;
 const liveCoin = () => state.liveActive && isCoin(state.symbol);
 const decimals = tick => tick >= 1 ? 0 : tick >= .1 ? 1 : tick >= .01 ? 2 : tick >= .001 ? 3 : tick >= .0001 ? 4 : 5;
+const stepText = v => v < .000095 || (v < .001 && Math.abs(v * 1e4 - Math.round(v * 1e4)) > .01) ? v.toFixed(5) : String(+v.toFixed(4));
 const symbolDigits = (k, live) => k === 'NQ' || k === 'ES' ? 2 : decimals(live && symbols[k].live || symbols[k].tick);
 const digits = () => state.imported ? state.importDigits : symbolDigits(state.symbol, state.liveActive);
 const qtyDigits = n => { const a = Math.abs(n); return a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= .1 ? 3 : 5 };
