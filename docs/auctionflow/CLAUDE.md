@@ -128,3 +128,10 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 - 料金は「Coming Soon」。
 - 日本語版の見出しは明朝 Shippori Mincho B1 ExtraBold(`fonts/mincho-800.woff2`、英字は含めず Zen の太字に切り替わる)。本文は Zen。
 - 右上のメニュー、言語切替、ボタンは日本語版でも英語(Inside a candle / Screens / Tools / Pricing / FAQ / JP EN / See pricing)。
+
+## v28（2027-01-02）大規模改造（Artery・FlowLensの考え方を参考に、独自の画面で実装）
+- `types.js` チャートの種類の定義(`AF_KIT.T`)、価格だけで作る足、出来高分布。`board.js/.css` 画面分割(1〜12枚、`AF_BOARD.L`)、各パネルの描画、十字線の同期、状況まとめ(`brief`)。0番が従来の主チャート。以前の lab.js の補助チャートは廃止し `AF_BOARD.legacy()` で引き継ぐ。
+- `flowkit.js` 主チャートのオーダーフロー指標と、検索つき指標パネル。`look.js/.css` 色選び、見た目の引き出し、昼/夜。昼は `html.day` の色反転で実現し、dialog は別に反転する。
+- `lang.js` + `lang-en.js` 表示言語。元の文は日本語のまま、画面に出る直前に置き換える。文を足したら `lang/extra.json` に訳を追加し `build.py` を実行(中のパスは環境に合わせる)。訳もれは `AF_LANG.missing`。
+- 主チャート以外の銘柄は足だけ(約定と板は主チャートの銘柄のみ受信)。推定のものは画面に「推定」と書く。未実装: ガンマ水準(オプションのデータがない)、発注。
+- 保存キー追加: `auctionflow.board.v1` `auctionflow.flow.v1` `auctionflow.look.v1` `auctionflow.colors.v1` `auctionflow.lang`

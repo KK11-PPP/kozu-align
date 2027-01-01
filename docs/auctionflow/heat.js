@@ -179,5 +179,5 @@ const saved = store.get('auctionflow.heat.v2', {}), keep = ['heatPalette', 'heat
 const syncScale = () => q('heatScale').className = q('heatPalette').value; syncScale(); for (const id of ['heatIntensity', 'heatMinTrade', 'heatBest', 'heatCvd', 'heatPalette', 'heatBubbles', 'heatGlow', 'bubbleSize', 'heatWindow', 'heatRange']) q(id).addEventListener('input', () => { if (id === 'heatRange') view.span = null; if (id === 'heatWindow') { view.win = null; if (view.end !== null) setTime(view.end) } if (id === 'heatMinTrade' && H.minDot) { H.minDot = 0; saveView() } syncScale(); store.set('auctionflow.heat.v2', Object.fromEntries(keep.map(k => [k, q(k).value]))); paint() });
 const priceReset = () => { view.span = null; view.end = null; H.lock = null }; { const base = resetLiveData; resetLiveData = function () { priceReset(); base() } } q('symbol').addEventListener('change', priceReset); q('feedMode').addEventListener('change', priceReset);
 AF_MOTION.coast(heat, () => view.end, v => { if (state.heat === '2d') { setTime(v); paint() } }, () => (model?.win || 60000) / (model?.d.width || 800) * .03);
-window.AF_HEAT = { view, setTime, H, get model() { return model }, absorptions, largeOrders, goTo };
+window.AF_HEAT = { view, setTime, H, get model() { return model }, absorptions, largeOrders, goTo, lut };
 })();
