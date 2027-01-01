@@ -26,4 +26,6 @@ function paint(t) {
 }
 { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), { threshold: .6 }); document.querySelectorAll('.copy').forEach(c => io.observe(c)) }
 measure(); addEventListener('resize', measure); addEventListener('load', measure); document.fonts?.ready.then(measure); new ResizeObserver(measure).observe($('faq')); shown = progress(scrollY); requestAnimationFrame(paint);
+/* opened with a link to one part: the sideways gallery makes the page longer after the browser has jumped, so jump again */
+{ const go = () => { const e = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (e && !moved) { e.scrollIntoView({ behavior: 'instant' }); shown = progress(scrollY) } }; let moved = false; for (const k of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(k, () => moved = true, { once: true, passive: true }); go(); addEventListener('load', go); document.fonts?.ready.then(() => { measure(); go() }) }
 track.addEventListener('keydown', e => { if (!run || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return; e.preventDefault(); scrollBy({ top: (e.key === 'ArrowRight' ? 1 : -1) * innerWidth * .6 }) });
