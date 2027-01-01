@@ -12,7 +12,7 @@ const catOf = k => symbols[k].cat || (symbols[k].product ? 'crypto' : 'fut');
 let catNow = store.get('auctionflow.category.v1', 'all'); if (!CATS.some(c => c[0] === catNow)) catNow = 'all';
 const inCat = k => catNow === 'all' || catOf(k) === catNow;
 function setCat(v) { catNow = v; store.set('auctionflow.category.v1', v); drawCats(); dispatchEvent(new Event('af-cat')) }
-function drawCats() { document.querySelectorAll('[data-cats]').forEach(box => { if (!box.children.length) { box.innerHTML = CATS.map(c => '<button type="button" data-c="' + c[0] + '">' + c[1] + '</button>').join(''); box.onclick = e => { const b = e.target.closest('[data-c]'); if (b) setCat(b.dataset.c) } } for (const b of box.children) { b.classList.toggle('active', b.dataset.c === catNow); b.setAttribute('aria-pressed', String(b.dataset.c === catNow)) } }); document.querySelectorAll('#watchRows [data-watch]').forEach(r => r.hidden = !inCat(r.dataset.watch)); if (state.view === 'markets') window.renderMarkets?.() }
+function drawCats() { document.querySelectorAll('[data-cats]').forEach(box => { if (!box.children.length) { box.innerHTML = CATS.map(c => '<button type="button" data-c="' + c[0] + '">' + c[1] + '</button>').join(''); box.onclick = e => { const b = e.target.closest('[data-c]'); if (b) setCat(b.dataset.c) } } for (const b of box.children) { b.classList.toggle('active', b.dataset.c === catNow); b.setAttribute('aria-pressed', String(b.dataset.c === catNow)) } }); document.querySelectorAll('#watchRows [data-watch]').forEach(r => r.hidden = !inCat(r.dataset.watch)); if (state.view === 'markets') renderMarkets() }
 (window.AF_BOOT || (window.AF_BOOT = [])).push(drawCats);
 const quoteOnly = (k = state.symbol) => state.liveActive && srcOf(k) === 'gmo';
 const FEEDS = (() => {
