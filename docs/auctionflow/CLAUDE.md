@@ -126,3 +126,4 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 - 英語版は `site/en/index.html`。文章を変えるときは日本語版と両方直す。スクリプトと見た目は共通。
 - 用語は日本語版でも英語で書く(ユーザー指定)：Execution, Trading, Liquidity, Volume, Gravity, Buying Pressure, Selling Pressure, Supply & Demand, Order Flow, Imbalance, Absorption, Market Structure, Price Discovery。
 - 料金は「Coming Soon」。
+- 日本語版の見出しは明朝 Shippori Mincho B1 ExtraBold(`fonts/mincho-800.woff2`、英字は含めず Zen の太字に切り替わる)。本文は Zen。
