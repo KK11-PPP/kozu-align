@@ -2,7 +2,7 @@
 /* AuctionFlow core: state, aggregation, viewport and the main chart.
    Script order: config.js → app.js → live.js → terminal.js → desk.js → pro.js */
 const $ = id => document.getElementById(id);
-const C = { bg: '#090909', grid: '#303030', text: '#b9b9b9', green: '#62cfad', red: '#eb8b8b', gold: '#d9bd7c', blue: '#b9b9b9', white: '#f1f1f1' };
+const C = { bg: '#090909', grid: '#303030', text: '#d2d2d2', green: '#00d492', red: '#ff4a5f', gold: '#ffc64d', blue: '#5b9dff', white: '#f1f1f1' };
 const MONO = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace';
 const symbols = {
   NQ: { name: 'NASDAQ100先物', base: 28125, tick: .25, vol: 2.3, seed: 10 },
@@ -250,7 +250,7 @@ function drawFootprint(c, g, y, min, max) {
       if (r.p === p.poc) { c.strokeStyle = C.gold; c.lineWidth = 1; c.strokeRect(xx - half + .5, top, half * 2 - 1, hh) }
     }
     c.fillStyle = a.c >= a.o ? pal.up : pal.down; const bx = style === 'bidask' ? xx - 1 : xx - half; c.fillRect(bx, Math.min(y(a.o), y(a.c)), 2, Math.max(2, Math.abs(y(a.o) - y(a.c))));
-    if (dx > 34) { const by = Math.min(d.bottom - 16, bottom + rh / 2 + 12); c.font = 'bold 11px ' + MONO; c.textAlign = 'center'; c.fillStyle = a.delta >= 0 ? C.green : C.red; c.fillText((a.delta > 0 ? '+' : '') + footprintQty(a.delta), xx, by); c.font = '10px ' + MONO; c.fillStyle = '#9a9a9a'; c.fillText(footprintQty(a.tot), xx, by + 12) }
+    if (dx > 34) { const by = Math.min(d.bottom - 16, bottom + rh / 2 + 12); c.font = 'bold 11px ' + MONO; c.textAlign = 'center'; c.fillStyle = a.delta >= 0 ? C.green : C.red; c.fillText((a.delta > 0 ? '+' : '') + footprintQty(a.delta), xx, by); c.font = '10px ' + MONO; c.fillStyle = '#bebebe'; c.fillText(footprintQty(a.tot), xx, by + 12) }
   }
 }
 function paintCursor() {

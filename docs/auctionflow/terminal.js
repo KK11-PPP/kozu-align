@@ -2,8 +2,8 @@
 (()=>{
 const q=(id)=>document.getElementById(id), originalView=setView, originalChart=drawChart, originalAll=drawAll;
 const ext={analysis:'tpo',drawTool:'cursor',pending:null,path:[],selected:null,drawKey:'',drawings:[],undo:[],redo:[],edit:null,preview:null};
-let cyan='#62cfad',coral='#eb8b8b';window.AF_COLORS=[()=>{cyan=C.green;coral=C.red}];const blue='#b9b9b9',grid='#333333',light='#eeeeee';
-C.bg='#090909';C.grid='#303030';C.text='#b9b9b9';C.green='#62cfad';C.red='#eb8b8b';C.blue=blue;
+let cyan='#00d492',coral='#ff4a5f';window.AF_COLORS=[()=>{cyan=C.green;coral=C.red}];const blue='#b9b9b9',grid='#333333',light='#eeeeee';
+C.bg='#090909';C.grid='#303030';C.text='#d2d2d2';C.green='#00d492';C.red='#ff4a5f';C.blue=blue;
 function selectTimeframe(tf){if(state.tf===tf)return;state.tf=tf;state.offset=0;state.hover=null;chartInfo=null;q('timeframeSelect').value=String(tf);q('timeframes').querySelectorAll('button').forEach(b=>b.classList.toggle('active',+b.dataset.tf===tf));if(liveCoin()&&LIVE.socket)loadCoinbaseCandles(LIVE.gen);recompute()}
 q('timeframeSelect').onchange=()=>selectTimeframe(+q('timeframeSelect').value);
 q('timeframes').querySelectorAll('button').forEach(b=>b.onclick=()=>selectTimeframe(+b.dataset.tf));
@@ -146,6 +146,7 @@ q('saveDrawingSettings').onclick=()=>{try{if(drawSettingsMode==='defaults'){fibD
 }catch(e){q('drawingSettingsError').textContent=e.message}};
 // Independent candle, wick, chart background, grid and price-line palette.
 const presets={
+ vivid:{bg:'#090909',grid:'#242424',text:'#d6d6d6',up:'#00d492',down:'#ff4a5f',upWick:'#00d492',downWick:'#ff4a5f',priceLine:'#ffffff'},
  obsidian:{bg:'#090909',grid:'#242424',text:'#bcbcbc',up:'#f1f1f1',down:'#727272',upWick:'#e0e0e0',downWick:'#a0a0a0',priceLine:'#dddddd'},
  graphite:{bg:'#050609',grid:'#20252e',text:'#e0e6ef',up:'#00d1a0',down:'#ff3e60',upWick:'#00d1a0',downWick:'#ff3e60',priceLine:'#396bfa'},
  light:{bg:'#f4f6f9',grid:'#dde3eb',text:'#4b5869',up:'#159985',down:'#d94850',upWick:'#159985',downWick:'#d94850',priceLine:'#426da5'},
@@ -153,12 +154,12 @@ const presets={
  navy:{bg:'#0a1728',grid:'#26394e',text:'#91abc9',up:'#65c8ac',down:'#e68aa0',upWick:'#65c8ac',downWick:'#e68aa0',priceLine:'#88aceb'}
 };
 const colors={bg:'colorBg',grid:'colorGrid',text:'colorText',up:'colorUp',down:'colorDown',upWick:'colorUpWick',downWick:'colorDownWick',priceLine:'colorPriceLine'};
-let savedPalette={...presets.obsidian};try{const p=JSON.parse(localStorage.getItem('auctionflow.chartColors')||'null');if(p){const old={bg:'#141820',grid:'#29303b',text:'#abb6c5',up:'#26a69a',down:'#ef5350',upWick:'#26a69a',downWick:'#ef5350',priceLine:'#8faee4'};const previousDefaults=[old,presets.graphite,presets.mono];const wasDefault=previousDefaults.some(v=>Object.keys(v).every(k=>p[k]?.toLowerCase()===v[k]));const migrated=localStorage.getItem('auctionflow.obsidian.v1')==='1';if(migrated||!wasDefault){for(const key in colors)if(/^#[0-9a-f]{6}$/i.test(p[key]))savedPalette[key]=p[key]}}localStorage.setItem('auctionflow.obsidian.v1','1');localStorage.setItem('auctionflow.chartColors',JSON.stringify(savedPalette))}catch{}
+let savedPalette={...presets.vivid};try{const p=JSON.parse(localStorage.getItem('auctionflow.chartColors')||'null');if(p){const old={bg:'#141820',grid:'#29303b',text:'#abb6c5',up:'#26a69a',down:'#ef5350',upWick:'#26a69a',downWick:'#ef5350',priceLine:'#8faee4'};const previousDefaults=[old,presets.graphite,presets.mono];const wasDefault=previousDefaults.some(v=>Object.keys(v).every(k=>p[k]?.toLowerCase()===v[k]));const migrated=localStorage.getItem('auctionflow.obsidian.v1')==='1';if(migrated||!wasDefault){for(const key in colors)if(/^#[0-9a-f]{6}$/i.test(p[key]))savedPalette[key]=p[key]}}/* v21: the old pale default becomes the vivid one; palettes the user changed are kept. */if(localStorage.getItem('auctionflow.vivid.v1')!=='1'){if(Object.keys(presets.obsidian).every(k=>savedPalette[k]?.toLowerCase()===presets.obsidian[k]))savedPalette={...presets.vivid};localStorage.setItem('auctionflow.vivid.v1','1')}localStorage.setItem('auctionflow.obsidian.v1','1');localStorage.setItem('auctionflow.chartColors',JSON.stringify(savedPalette))}catch{}
 function applyPalette(p){state.chartColors={...p};state.chartPriceText=contrastText(p.priceLine);document.documentElement.style.setProperty('--chart-bg',p.bg);document.documentElement.style.setProperty('--chart-grid',p.grid);document.documentElement.style.setProperty('--candle-up',p.up);document.documentElement.style.setProperty('--candle-down',p.down);const el=q('palettePreview');for(const [key,varName] of [['bg','bg'],['grid','grid'],['up','up'],['down','down'],['upWick','up-wick'],['downWick','down-wick']])el.style.setProperty('--pv-'+varName,p[key]);drawAll()}
 function fillPalette(p){for(const key in colors)q(colors[key]).value=p[key];applyPalette(p)}
 function getPalette(){return Object.fromEntries(Object.entries(colors).map(([k,id])=>[k,q(id).value]))}
 q('appearanceBtn').onclick=()=>{fillPalette(savedPalette);q('appearanceDialog').showModal()};q('closeAppearance').onclick=()=>{q('appearanceDialog').close();applyPalette(savedPalette)};q('appearanceDialog').addEventListener('cancel',()=>applyPalette(savedPalette));
-q('resetAppearance').onclick=()=>fillPalette(presets.obsidian);document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>fillPalette(presets[b.dataset.preset]));for(const key in colors)q(colors[key]).oninput=()=>applyPalette(getPalette());
+q('resetAppearance').onclick=()=>fillPalette(presets.vivid);document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>fillPalette(presets[b.dataset.preset]));for(const key in colors)q(colors[key]).oninput=()=>applyPalette(getPalette());
 q('saveAppearance').onclick=()=>{savedPalette=getPalette();try{localStorage.setItem('auctionflow.chartColors',JSON.stringify(savedPalette))}catch{}applyPalette(savedPalette);q('appearanceDialog').close()};
 // Price scale: vertical drag adjusts range, horizontal drag changes axis width.
 let axisDrag=null,touchPan=null,timeAxisDrag=null,priceKey='',panFrame=0;
@@ -211,7 +212,7 @@ function updateESPanel(){
  const d=calculateES(),r=d?.current,p=d?.prior;
  put('esDate',d?d.date+' · ニューヨーク時間':'米国現物市場の時間帯（NY）');
  put('esStatus',!d?'実データ待機中':(!state.liveActive?'デモデータ · ':'受信範囲 · ')+(d.end<570?'RTH開始前':d.end<960?'RTH中':'RTH終了後')+(r?' · '+tim(r.first,true)+'〜'+tim(r.last,true)+' JST':' · RTH約定なし'));
- const fields=[['RTH 始値',r?.o,'#a2b5ff'],['RTH 高値',r?.h,'#00d1a0'],['RTH 安値',r?.l,'#ff3e60'],['IB 高値',r?.ibH,'#edbe60'],['IB 安値',r?.ibL,'#edbe60'],['RTH VWAP',r?.v?r.pv/r.v:NaN,'#c291fd'],['前回観測 RTH 高値',p?.h,'#7f9fbf'],['前回観測 RTH 安値',p?.l,'#7f9fbf']];
+ const fields=[['RTH 始値',r?.o,'#a2b5ff'],['RTH 高値',r?.h,C.green],['RTH 安値',r?.l,C.red],['IB 高値',r?.ibH,'#edbe60'],['IB 安値',r?.ibL,'#edbe60'],['RTH VWAP',r?.v?r.pv/r.v:NaN,'#c291fd'],['前回観測 RTH 高値',p?.h,'#7f9fbf'],['前回観測 RTH 安値',p?.l,'#7f9fbf']];
  esLevelsShown=fields.filter(x=>Number.isFinite(x[1]));const values=fields.map(([k,v,col])=>'<div><span style="color:'+col+'">'+k+'</span><strong>'+price(v)+'</strong></div>');values.push('<div><span>RTH 出来高</span><strong>'+fmtQ(r?.v)+'</strong></div>','<div><span>RTH デルタ</span><strong class="'+(r?.d>0?'positive':r?.d<0?'negative':'')+'">'+(Number.isFinite(r?.d)?signed(r.d):'—')+'</strong></div>');
  q('esLevels').innerHTML=values.join('');q('esOverlay').classList.toggle('active',esOverlayOn);q('esOverlay').setAttribute('aria-pressed',String(esOverlayOn));
 }

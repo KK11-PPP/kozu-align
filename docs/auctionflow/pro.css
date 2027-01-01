@@ -1,21 +1,21 @@
 /* v11 refinements. Loaded last: neutral chrome, denser header, clearer order book, touch targets. */
-:root { --sidebar-width: 348px; --soft: #ababab; --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace }
+:root { --sidebar-width: 348px; --soft: #c9c9c9; --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace }
 input, textarea { font: inherit }
 .brand strong { letter-spacing: .6px }
-.empty-cell { text-align: center !important; padding: 26px 10px !important; color: #9c9c9c !important; white-space: normal }
+.empty-cell { text-align: center !important; padding: 26px 10px !important; color: #c0c0c0 !important; white-space: normal }
 
 /* Header: price and session figures in one line; the feed status keeps to the right. */
 .selectwrap select { min-width: 104px; max-width: none; padding-right: 24px }
 .marketbar .quote { min-width: 0 }
 .marketbar .quote strong { font-size: 26px; font-weight: 600 }
 .quote #change { font-size: 12px; font-weight: 600 }
-#feedQuality { color: #9c9c9c; font: 11px var(--mono); white-space: nowrap; margin-left: auto; padding-right: 8px }
+#feedQuality { color: #c0c0c0; font: 11px var(--mono); white-space: nowrap; margin-left: auto; padding-right: 8px }
 .feed-indicator.connected { box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 17%, transparent) }
 @media (min-width: 1280px) {
   .instrument-band .marketbar { gap: 0 }
   .instrument-band .marketbar > .metric { display: block; padding: 0 16px; border: 0; border-left: 1px solid #2a2a2a; background: none; border-radius: 0 }
   .marketbar > #metricsToggle { display: none }
-  .marketbar .metric > span:first-child { font-size: 11px; color: #929292; margin-bottom: 3px }
+  .marketbar .metric > span:first-child { font-size: 11px; color: #b9b9b9; margin-bottom: 3px }
   .marketbar .metric strong, .marketbar .metric #vaRange { font: 600 14px var(--mono); white-space: nowrap }
   .marketbar .lastmetric { min-width: 150px }
   .marketbar .lastmetric .split { margin: 4px 0 }
@@ -23,9 +23,9 @@ input, textarea { font: inherit }
 .split { background: var(--red) } .split i { background: var(--green) }
 
 /* Chart */
-.chart-toolbar #ohlc { font: 11.5px var(--mono); color: #929292; display: flex; gap: 12px; overflow: hidden }
+.chart-toolbar #ohlc { font: 11.5px var(--mono); color: #b9b9b9; display: flex; gap: 12px; overflow: hidden }
 .chart-toolbar #ohlc b { color: #e6e6e6; font-weight: 500 }
-.toggle { cursor: pointer; color: #c0c0c0 } .toggle:hover { color: #fff }
+.toggle { cursor: pointer; color: #d7d7d7 } .toggle:hover { color: #fff }
 #fpStyle { font-size: 12px; padding: 5px 6px }
 .canvaswrap canvas { touch-action: none } .journal-chart-wrap canvas, #analysis canvas, #flow canvas, #markets canvas, .side canvas { touch-action: auto }
 #subCross { display: none; position: absolute; width: 0; border-left: 1px dashed #bcbcbc66; pointer-events: none; z-index: 3 }
@@ -57,11 +57,11 @@ input, textarea { font: inherit }
 .ev-list { flex: 1; min-height: 90px; overflow: auto }
 .ev { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #222; padding: 8px 10px; color: #ddd } .ev:hover { background: #1f1f1f }
 .ev-kind { flex: none; width: 38px; text-align: center; font-size: 11px; font-weight: 600; padding: 4px 0; border-radius: 3px; color: #0d0d0d; background: var(--green) } .ev.sell .ev-kind { background: var(--red) }
-.ev-body { flex: 1; min-width: 0 } .ev-body b { font: 600 13px var(--mono) } .ev-body small { display: block; color: #a6a6a6; font-size: 11px; line-height: 1.4; margin-top: 1px } .ev time { font: 11px var(--mono); color: #8f8f8f }
+.ev-body { flex: 1; min-width: 0 } .ev-body b { font: 600 13px var(--mono) } .ev-body small { display: block; color: #c6c6c6; font-size: 11px; line-height: 1.4; margin-top: 1px } .ev time { font: 11px var(--mono); color: #b7b7b7 }
 .ev-empty { padding: 26px 18px; text-align: center }
 .alert-form { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border-top: 1px solid #2a2a2a } .alert-form label { font-size: 12px; margin: 0; white-space: nowrap } .alert-form input { flex: 1; min-width: 0; background: #101010; color: #eee; border: 1px solid #3a3a3a; border-radius: 4px; padding: 6px 8px }
-#alertList { max-height: 118px; overflow: auto } .alert-row { display: flex; align-items: center; gap: 9px; padding: 5px 10px; border-top: 1px solid #202020 } .alert-row b { font: 600 13px var(--mono); color: #f0d28a } .alert-row.hit b { color: #9a9a9a } .alert-row small { flex: 1; color: #9a9a9a; font-size: 11px }
-.ev-help { border-top: 1px solid #2a2a2a; padding: 7px 10px; font-size: 11px; color: #a0a0a0 } .ev-help summary { cursor: pointer } .ev-help p { font-size: 11px; line-height: 1.6 }
+#alertList { max-height: 118px; overflow: auto } .alert-row { display: flex; align-items: center; gap: 9px; padding: 5px 10px; border-top: 1px solid #202020 } .alert-row b { font: 600 13px var(--mono); color: #f0d28a } .alert-row.hit b { color: #bebebe } .alert-row small { flex: 1; color: #bebebe; font-size: 11px }
+.ev-help { border-top: 1px solid #2a2a2a; padding: 7px 10px; font-size: 11px; color: #c2c2c2 } .ev-help summary { cursor: pointer } .ev-help p { font-size: 11px; line-height: 1.6 }
 
 /* Liquidity */
 .heatmeta i.mono { background: linear-gradient(90deg, #0b0b0b, #343434, #8a8a8a, #fff) } .heatmeta i.amber { background: linear-gradient(90deg, #0b0a08, #5a3510, #d38a23, #fff6dd) } .heatmeta i.color { background: linear-gradient(90deg, #080d1c, #1559c9, #17c9a0, #ffb01b, #fff3b8) }
@@ -73,12 +73,12 @@ input, textarea { font: inherit }
 .journal-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)) } .journal-metrics > div { padding: 12px 14px } .journal-metrics strong { font-size: 19px } .journal-metrics > div:nth-child(-n+4) strong { font-size: 23px }
 .cal-pnl { margin-top: auto; font: 600 11px var(--mono); overflow-wrap: anywhere }
 dialog label select { width: auto } .custom-dialog h3 { font-size: 14px; margin: 16px 0 6px } .custom-dialog input[type=file] { width: 100%; font-size: 12px } .dialog-actions.start { justify-content: flex-start }
-.keys { display: grid; grid-template-columns: auto 1fr; gap: 9px 18px; margin: 6px 0; font-size: 13px } .keys dt { font: 600 12px var(--mono); color: #f0f0f0 } .keys dd { margin: 0; color: #bdbdbd }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 9px 18px; margin: 6px 0; font-size: 13px } .keys dt { font: 600 12px var(--mono); color: #f0f0f0 } .keys dd { margin: 0; color: #d5d5d5 }
 #confirmDialog { max-width: 380px } #confirmText { font-size: 15px; color: #eee }
 .preset-grid { grid-template-columns: repeat(5, 1fr) }
 #toasts { position: fixed; right: 14px; bottom: 30px; z-index: 3000; display: flex; flex-direction: column; gap: 6px; pointer-events: none } .toast { background: #1e1e1ef5; border: 1px solid #4a4a4a; border-left: 3px solid #cfcfcf; border-radius: 5px; padding: 10px 14px; font-size: 13px; max-width: 330px; box-shadow: 0 8px 26px #0009 } .toast.buy { border-left-color: var(--green) } .toast.sell { border-left-color: var(--red) } .toast.alert { border-left-color: #f0d28a }
 button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #e8e8e8; outline-offset: 1px }
-.overview-metrics > div, .flow-totals > div { background: #111 !important; color: #a4a4a4 } .overview-metrics strong { font-family: var(--mono); font-size: 17px }
+.overview-metrics > div, .flow-totals > div { background: #111 !important; color: #c5c5c5 } .overview-metrics strong { font-family: var(--mono); font-size: 17px }
 .preview #backupSave, .preview #journalExport, .preview a[download] { display: none }
 
 @media (max-width: 1000px) {

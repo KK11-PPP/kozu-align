@@ -14,7 +14,7 @@ const width=Math.min(w*.79,h*1.36),height=Math.min(h*.43,width*.57),depth=Math.m
 const lin=(a,b,color)=>{c.strokeStyle=color;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()};for(let i=0;i<=8;i++)lin(pr(i/8,0,min),pr(i/8,1,min),'#2b2b2b');for(let j=0;j<=4;j++)lin(pr(0,j/4,min),pr(1,j/4,min),'#2b2b2b');
 const fields=['l','o','c','h'];for(let j=2;j>=0;j--)for(let i=0;i<a.length-1;i++){const x=i/(a.length-1),xx=(i+1)/(a.length-1),p=[pr(x,j/3,a[i][fields[j]]),pr(xx,j/3,a[i+1][fields[j]]),pr(xx,(j+1)/3,a[i+1][fields[j+1]]),pr(x,(j+1)/3,a[i][fields[j+1]])],shade=50+j*30+Math.floor((a[i].c-min)/span*55);c.beginPath();c.moveTo(p[0].x,p[0].y);p.slice(1).forEach(v=>c.lineTo(v.x,v.y));c.closePath();c.fillStyle='rgb('+shade+','+shade+','+shade+')';c.fill();c.strokeStyle='#a9a9a94d';c.stroke()}
 for(let j=0;j<4;j++)for(let i=1;i<a.length;i++)lin(pr((i-1)/(a.length-1),j/3,a[i-1][fields[j]]),pr(i/(a.length-1),j/3,a[i][fields[j]]),j===2?'#e4e4e4':'#8282828f');
-c.fillStyle='#bdbdbd';c.textAlign='left';c.fillText(tim(a[0].t),baseX,h-16);c.textAlign='right';c.fillText(tim(a.at(-1).t),w-13,h-16);c.textAlign='left';for(let j=0;j<4;j++){const p=pr(1,1,min+j*span/3);c.fillText(price(min+j*span/3),Math.min(w-79,p.x+7),p.y+4)}}
+c.fillStyle='#d5d5d5';c.textAlign='left';c.fillText(tim(a[0].t),baseX,h-16);c.textAlign='right';c.fillText(tim(a.at(-1).t),w-13,h-16);c.textAlign='left';for(let j=0;j<4;j++){const p=pr(1,1,min+j*span/3);c.fillText(price(min+j*span/3),Math.min(w-79,p.x+7),p.y+4)}}
 window.renderMarketDesk=(rows)=>{
  if(state.view!=='markets')return;
  rows=rows.filter(r=>inCat(r.k)).sort((x,y)=>(x.p===null)-(y.p===null));

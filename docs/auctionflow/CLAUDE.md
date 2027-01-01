@@ -112,3 +112,7 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 ## v20（2027-01-01）描画ツールを全部見えるように
 - ツール列の一番上「全54」で全種類を1枚に表示（名前検索つき、`.tv-all`）。矢印は常に表示、長押し・右クリックでも仲間が開く。選んだ代表は `auctionflow.tv.v1` の `chosen` に保存。
 - 図を増やすときは `tv.js` の `groups` に足せば一覧・種類数にも自動で出る。検査は `tools/test20.js`（全種類をBTC・GOLD・EURUSDで描画）。
+
+## v21（2027-01-01）配色を鮮やかに
+- 初期色: 買い `#00d492` / 売り `#ff4a5f`、アクセント青 `--accent`。ローソク足の初期配色は `presets.vivid`。旧初期値（obsidian）のままの人だけ一度だけ自動移行（`auctionflow.vivid.v1`）、自分で変えた色は残す。旧配色は設定の「ブラック / 銀」「淡いグリーン / レッド」。
+- 文字は背景との差 4.5:1 以上（`tools/test21.js` で検査）。
