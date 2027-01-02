@@ -25,6 +25,7 @@
 <div class="track" id="track" tabindex="0" aria-label="Screens, scrolls sideways">
 <figure><img src="../img/en/workspace.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Workspace split into four"><figcaption><b>Workspace</b>Footprint, liquidity, TPO and a market brief, side by side.</figcaption></figure>
 <figure><img src="../img/en/trade.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Practice order screen"><figcaption><b>Practice account</b>Order with virtual money. Drag the lines to set a stop or target.</figcaption></figure>
+<figure><img src="../img/en/gamma.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Gamma screen"><figcaption><b>Gamma</b>How open options positions tend to push the price.</figcaption></figure>
 <figure><img src="../img/en/footprint.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Chart in footprint view with the order book"><figcaption><b>Footprint</b>Buys and sells inside each candle, price by price.</figcaption></figure>
 <figure><img src="../img/en/liquidity-3d.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Liquidity map in 3D"><figcaption><b>Liquidity 3D</b>The depth of resting orders. Drag to turn it.</figcaption></figure>
 <figure><img src="../img/en/liquidity.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Liquidity map in 2D"><figcaption><b>Liquidity Map</b>When large orders appeared, and when they left.</figcaption></figure>
@@ -36,6 +37,9 @@
 <section class="tools" id="tools" data-scene="6"><h2 class="sr">Tools</h2><dl id="lit">
 <div><dt>Draw</dt><dd>54 drawing tools, including trend lines, Fibonacci and Elliott waves.</dd></div>
 <div><dt>Layer</dt><dd>More than 40 indicators and overlays, from moving averages and RSI to absorption, stacked imbalance and estimated icebergs.</dd></div>
+<div><dt>Decode</dt><dd>The Gamma screen estimates where price tends to stall or speed up, from open options positions. BTC and ETH use real, public open interest.</dd></div>
+<div><dt>Anticipate</dt><dd>Estimates the next US CPI and jobs figures from official past data, and shows how far off it has been.</dd></div>
+<div><dt>Find</dt><dd>Search and add hundreds of markets: crypto, stock-linked perpetuals, foreign exchange.</dd></div>
 <div><dt>Practise</dt><dd>A practice account filled from the live order book and trades. No real money moves.</dd></div>
 <div><dt>Test</dt><dd>Run a trading rule on past candles, with checks for results that were only luck.</dd></div>
 <div><dt>Rewind</dt><dd>Replay past price action, step by step.</dd></div>
@@ -45,11 +49,12 @@
 
 <div class="band" aria-hidden="true"><p>Supply &amp; Demand<span>Absorption</span>Imbalance<span>Market Structure</span>Price Discovery</p></div>
 
-<section class="price" id="price" data-scene="6"><div class="ticket"><div><h2>AuctionFlow</h2><p>Every screen and every tool,<br>in one browser tab.</p></div><div><p class="amount" id="amount" lang="en">Coming Soon</p><p class="note" id="buyNote" role="status">Pricing will be announced when sales open.</p><button class="btn dark" id="buy" type="button">Buy (not open yet)</button></div></div></section>
+<section class="price" id="price" data-scene="6"><div class="ticket"><div><h2>AuctionFlow</h2><p>Every screen and every tool,<br>in one browser tab.</p></div><div><p class="amount" id="amount" lang="en">Coming Soon</p><p class="note" id="buyNote" role="status">Pricing will be announced when sales open.</p><div class="acts"><button class="btn dark" id="join" type="button">Early access (opening soon)</button><button class="btn edge" id="buy" type="button">Buy (not open yet)</button></div></div></div><dl class="plan"><div><dt>Early access</dt><dd>Be the first to hear the launch date and price by email. Joining the list is free.</dd></div><div><dt>7-day free trial</dt><dd>Planned for launch. Try every feature before you decide.</dd></div><div><dt>Community</dt><dd>A place to ask questions and request features is on the way. <a id="club" hidden>Join</a></dd></div></dl></section>
 
 <section class="faq" id="faq" data-scene="6"><h2>FAQ</h2><div>
 <details><summary>Do I need to install anything?</summary><p>No. Open it in a browser on a computer, tablet or phone.</p></details>
 <details><summary>Can I place orders from it?</summary><p>Only on the practice account, which uses virtual money. Fills are calculated from the order book and trades it receives. Orders to a real trading account are not supported.</p></details>
+<details><summary>Can I try it for free?</summary><p>A 7-day free trial is planned for launch. People on the early access list will get the date by email.</p></details>
 <details><summary>Which markets does it cover?</summary><p>The preview shows crypto, perpetual futures on stock indices, gold and others, and foreign exchange. The markets available at launch will be confirmed once data agreements are in place.</p></details>
 <details><summary>Does it tell me when to trade?</summary><p>No. It displays market information and does not recommend any trade.</p></details>
 <details><summary>Where are my drawings and journal saved?</summary><p>In the preview, only in the browser on your own device. They do not carry over to other devices.</p></details>

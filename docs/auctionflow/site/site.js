@@ -1,9 +1,13 @@
 'use strict';
 /* Set the price and checkout address here when sales open. Until then the button explains that it is not ready. */
 const EN = document.documentElement.lang === 'en', T = (ja, en) => EN ? en : ja;
-const SITE = { price: '', unit: T('/ 月', '/ month'), checkout: '' };
+const SITE = { price: '', unit: T('/ 月', '/ month'), checkout: '',
+  /* Address of the sign-up form and of the community. Both stay closed while empty. */
+  register: '', community: '' };
 const $ = id => document.getElementById(id), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), SC = window.SCENE; document.documentElement.classList.add('js'); if (!SC) document.documentElement.classList.add('flat');
 if (SITE.price) { $('amount').textContent = SITE.price + ' ' + SITE.unit; $('buyNote').textContent = '' } if (SITE.checkout) $('buy').textContent = T('購入する', 'Buy');
+if (SITE.register) $('join').textContent = T('先行登録する', 'Join early access'); if (SITE.community) { $('club').href = SITE.community; $('club').hidden = false }
+$('join').onclick = () => { if (SITE.register) window.open(SITE.register, '_blank', 'noopener'); else $('buyNote').textContent = T('先行登録の受付は準備中です。始まったら、このページから登録できます。', 'Early access is not open yet. You will be able to join from this page.') };
 $('buy').onclick = () => { if (SITE.checkout) location.href = SITE.checkout; else $('buyNote').textContent = T('販売はまだ始まっていません。受付を始めるときに、このページでお知らせします。', 'Sales are not open yet. We will announce it on this page.') };
 
 /* Small labels that stay on the 3D picture: [scene, text, point] */

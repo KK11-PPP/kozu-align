@@ -3,7 +3,7 @@
    A real account would plug in through AF_TRADE.connect(adapter); until one is connected, no real order can be sent. */
 window.AF_TRADE = (() => {
 const q = id => document.getElementById(id), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), EPS = 1e-9, KEY = 'auctionflow.paper.v1';
-const MULT = { NQ: 20, ES: 50, GC: 100, CL: 1000 }, QUOTE = { USDCAD: 'CAD', USDCHF: 'CHF', EURGBP: 'GBP' }, quoteOf = k => /JPY/.test(k) ? 'JPY' : QUOTE[k] || 'USD', mult = k => MULT[k] || 1, uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6), round = q => +q.toFixed(8);
+const MULT = { NQ: 20, ES: 50, GC: 100, CL: 1000 }, QUOTE = { USDCAD: 'CAD', USDCHF: 'CHF', EURGBP: 'GBP' }, quoteOf = k => /JPY/.test(k) ? 'JPY' : QUOTE[k] || (symbols[k]?.cat === 'fx' ? k.slice(-3) : 'USD'), mult = k => MULT[k] || 1, uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6), round = q => +q.toFixed(8);
 
 /* ---------- engine: pure bookkeeping, tested on its own ---------- */
 const fresh = start => ({ start, cash: start, pos: {}, orders: [], fills: [], closed: [], peak: start });

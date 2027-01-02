@@ -6,7 +6,7 @@
 const SRC = { cb: { name: 'Coinbase', full: 'Coinbase' }, hl: { name: 'Hyperliquid', full: 'Hyperliquid 無期限先物' }, kr: { name: 'Kraken', full: 'Kraken 現物為替' }, gmo: { name: 'GMOコイン', full: 'GMOコイン 為替レート（BID）' } };
 const srcOf = k => symbols[k]?.product ? symbols[k].src || 'cb' : 'cme';
 const symLabel = k => srcOf(k) === 'cb' ? k + '/USD' : symbols[k]?.label || k;
-const CATS = [['all', 'すべて'], ['crypto', '暗号資産'], ['fut', '先物'], ['fx', '為替']];
+const CATS = [['all', 'すべて'], ['crypto', '暗号資産'], ['fut', '先物'], ['fx', '為替'], ...(Object.values(symbols).some(s => s.cat === 'stk') ? [['stk', '株']] : [])];
 const catOf = k => symbols[k].cat || (symbols[k].product ? 'crypto' : 'fut');
 /* One category choice filters the watchlist, the market list and the price strip. */
 let catNow = store.get('auctionflow.category.v1', 'all'); if (!CATS.some(c => c[0] === catNow)) catNow = 'all';

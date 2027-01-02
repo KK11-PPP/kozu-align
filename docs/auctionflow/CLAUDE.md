@@ -147,3 +147,12 @@ CSS: style → terminal → workspace → obsidian → desk → pro → v12 → 
 
 ## v31（2027-01-02）上の操作列の幅
 - 幅1280〜1440で右端のボタンが隠れる不具合を修正。`board.js` が `.tv-top` に `data-fit`（m / s）を付け、`board.css` が取り消し・やり直し、1時間、比較、種類の名前を順にたたむ。ボタンを足したら日本語・英語の両方で、Footprint表示のときも横あふれ0を確かめる。
+
+## v32（2027-01-02）ガンマ・銘柄カタログ・指標の予測・先行登録
+- `catalog.js`（`AF_CATALOG`、app.js の直後）。Coinbase / Hyperliquid（本体と `xyz`）/ Kraken / GMO の一覧を検索時に取得し24時間保存。追加した銘柄は `auctionflow.mysymbols.v1`（最大30）に入り、読み込み時に `symbols` へ差し込む（`added: true`）。追加・削除は再読み込みで反映。分類 `stk`＝株価連動の無期限先物。
+- `gamma.js`（`AF_GAMMA`）。Black-76、金利0。BTC・ETHは Deribit の公開建玉（REST、だめなら WebSocket）、ほかは取り込んだCSV（`auctionflow.chains.v1`）か架空。誰がどちらを持つかは非公開なので、コール＋・プット−の仮定。必ず「推定」と書く。計算は Deribit の ticker の greeks と一致を確認済み（test30）。有料のオプションデータを足すときは `feed()` に種類を1つ足す。
+- `macro.js`（`AF_MACRO`、カレンダー画面の中）。BLS公開API v1（鍵なし、1日の回数制限あり、直近3年）＋ DBnomics（古い年）。全月を「その月より前の数字だけ」で予測し直して誤差を出す。古い写しと新しい写しを1つの変化の中で混ぜない。発表日は持っていない。
+- `plus.css` は上の3つの見た目。チャートの線は指標「Gamma Levels」（flowkit の `gamma`）。
+- 紹介サイト: `site.js` の `SITE.register`（先行登録フォームのURL）と `SITE.community`。空の間は「準備中」。個人情報はサイト自身では受け取らない。
+- 無料体験は会員の仕組み（サーバー）ができるまで未実装。サイトには「予定」と書いてある。
+- 検査: `tools/test30.js`（28件）。
