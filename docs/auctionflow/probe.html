@@ -2,18 +2,10 @@
 const o=document.getElementById('o'),say=(n,x)=>o.textContent+=n+': '+(typeof x=='string'?x:JSON.stringify(x)).slice(0,1500)+'\n\n';
 const t=(n,f)=>f().then(x=>say(n,x)).catch(e=>say(n,'NG '+e));
 const g=async(u,p)=>{const r=await fetch(u,p);if(!r.ok)throw r.status;return r.json()},hl=b=>g('https://api.hyperliquid.xyz/info',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
-t('deribit rest',async()=>{const r=(await g('https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option')).result;return [r.length,r[0]]});
-t('deribit ws',()=>new Promise((a,b)=>{const w=new WebSocket('wss://www.deribit.com/ws/api/v2');w.onerror=()=>b('err');w.onopen=()=>w.send(JSON.stringify({jsonrpc:'2.0',id:1,method:'public/get_book_summary_by_currency',params:{currency:'ETH',kind:'option'}}));w.onmessage=e=>{const r=JSON.parse(e.data).result;a([r.length,r[5]])}}));
-for(const c of['SOL_USDC','XRP_USDC','USDC'])t('deribit '+c,async()=>{const r=(await g('https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency='+c+'&kind=option')).result;return [r.length,r[0],[...new Set(r.map(x=>x.instrument_name.split('-')[0]))]]});
-t('hl dexs',async()=>(await hl({type:'perpDexs'})).map(d=>d&&[d.name,d.fullName]));
-t('hl main',async()=>{const r=await hl({type:'meta'});return [r.universe.length,r.universe.slice(0,3)]});
-t('hl xyz',async()=>{const r=await hl({type:'metaAndAssetCtxs',dex:'xyz'});return r[0].universe.map((u,i)=>u.name.slice(4)+(u.isDelisted?'x':'')+':'+Math.round(r[1][i].dayNtlVlm/1e6)).join(' ')});
-t('coinbase',async()=>{const r=await g('https://api.exchange.coinbase.com/products');const a=r.filter(x=>x.quote_currency=='USD'&&x.status=='online');return [r.length,a.length,a[0]]});
-t('kraken',async()=>{const r=(await g('https://api.kraken.com/0/public/AssetPairs')).result,v=Object.values(r);return [v.length,v.filter(x=>x.aclass_base=='currency').length,v[0]]});
-t('dbnomics cpi',async()=>{const r=(await g('https://api.db.nomics.world/v22/series/BLS/cu/CUSR0000SA0?observations=1')).series.docs[0];return [r.series_name,r.period.length,r.period.slice(-3),r.value.slice(-3),r.indexed_at]});
-t('dbnomics nfp',async()=>{const r=(await g('https://api.db.nomics.world/v22/series/BLS/ce/CES0000000001?observations=1')).series.docs[0];return [r.series_name,r.period.length,r.period.slice(-3),r.value.slice(-3),r.indexed_at]});
-t('bls v1',async()=>{const r=(await g('https://api.bls.gov/publicAPI/v1/timeseries/data/CUSR0000SA0')).Results.series[0].data;return [r.length,r.slice(0,2)]});
-t('bls v2',async()=>{const r=(await g('https://api.bls.gov/publicAPI/v2/timeseries/data/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({seriesid:['LNS14000000'],startyear:'2018',endyear:'2026'})}));return r});
-t('fred',async()=>(await(await fetch('https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE')).text()).slice(-80));
-t('treasury',async()=>(await g('https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?page[size]=1&sort=-record_date')).data);
+
+const b1=async u=>{const r=await fetch(u);return r.status+' '+(await r.text()).slice(0,900)};
+for(const u of ['https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000','https://api.bls.gov/publicAPI/v2/timeseries/data/LNS14000000','https://api.bybit.com/v5/market/tickers?category=option&baseCoin=BTC','https://www.okx.com/api/v5/public/opt-summary?instFamily=BTC-USD','https://www.okx.com/api/v5/public/open-interest?instType=OPTION&instFamily=BTC-USD','https://eapi.binance.com/eapi/v1/mark','https://eapi.binance.com/eapi/v1/openInterest?underlyingAsset=BTC&expiration=270129','https://test.deribit.com/api/v2/public/get_time','https://history.deribit.com/api/v2/public/get_time','https://api.stlouisfed.org/fred/series?series_id=UNRATE','https://api.gemini.com/v1/symbols','https://api.lyra.finance/public/get_time','https://data-api.coindesk.com/','https://api.delta.exchange/v2/tickers?contract_types=call_options&underlying_asset_symbols=BTC','https://api.hyperliquid.xyz/info'])t(u,()=>b1(u));
+const wsT=(n,u,m)=>t('WS '+n,()=>new Promise((a,b)=>{const w=new WebSocket(u);w.onerror=()=>b('err');w.onopen=()=>w.send(JSON.stringify(m));w.onmessage=e=>a(String(e.data).slice(0,500))}));
+wsT('okx','wss://ws.okx.com:8443/ws/v5/public',{op:'subscribe',args:[{channel:'opt-summary',instFamily:'BTC-USD'}]});
+wsT('bybit','wss://stream.bybit.com/v5/public/option',{op:'ping'});
 </script>
