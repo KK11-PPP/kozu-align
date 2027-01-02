@@ -202,7 +202,6 @@
 "前回の数字をそのまま使うのと、ほとんど差がありません。参考程度にしてください。": "Hardly better than reusing the last figure. Treat it as a rough guide.",
 "前回の数字をそのまま使うより、ずれが": "Compared with reusing the last figure, the miss is smaller by ",
 "小さくなっています。": ".",
-"最新の数字が届いていないため、古い月の予測です。": "The latest figure has not arrived, so this forecast is for an older month.",
 "出典：": "Source: ",
 "（古い年はDBnomics経由）": " (older years via DBnomics)",
 "取得": "received",
@@ -361,5 +360,9 @@
 "メタ（Meta）": "Meta",
 "一日たったときのヘッジの額": "Hedging needed as one day passes",
 "の予測": " forecast",
-"/ 円": "/ Japanese yen"
+"/ 円": "/ Japanese yen",
+"最新の数字待ち": "Waiting for data",
+"最新の数字が届くと予測を出します": "The forecast appears once the latest figure arrives",
+"今あるのは": "Figures available up to ",
+"までの数字です。": "."
 }
